@@ -1,0 +1,160 @@
+<!-- index.html | Darshan Lahamage | Darshan Lahamage, machine learning engineer: production LLM systems, agent harnesses, MLOps and ML systems. -->
+<style>
+.hero{padding:clamp(48px,8vw,112px) max(5vw,16px) clamp(32px,4vw,56px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:.98;margin-bottom:22px}
+.hero .pos{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(21px,2.3vw,28px);line-height:1.3;font-weight:500;letter-spacing:-.015em;margin:0 0 18px;max-width:30ch}
+.hero .sup{color:var(--mute);max-width:58ch;font-size:18px;margin:0 0 26px}
+.glance{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.glance li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.glance li span:first-child{color:var(--mute)}
+.glance li span:last-child{text-align:right;font-family:"Schibsted Grotesk",sans-serif;font-weight:500}
+@media(max-width:880px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+/* stack picture */
+.stack{padding:0 max(5vw,16px) clamp(48px,6vw,88px)}
+.stack .frame{background:var(--panel);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.stack .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+.stack .cap h2{font-size:clamp(22px,2.4vw,28px);margin:0}
+.stack .cap p{margin:0;color:var(--mute);font-size:15.5px;max-width:56ch}
+.layers{display:grid;gap:5px}
+.layer{display:grid;grid-template-columns:13.5em minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center;padding:14px 18px;border-radius:8px;background:var(--bg)}
+.layer:nth-child(2n){background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
+.layer .nm{font-family:"Schibsted Grotesk",sans-serif;font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.layer .nm small{display:block;font-weight:500;font-size:13px;color:var(--mute);letter-spacing:0}
+.layer .what{font-size:15.5px}
+.layer .tags{margin:0}
+.layer.focus{background:var(--deep);color:var(--deepink)}
+.layer.focus .nm small,.layer.focus .what{color:var(--deepmute)}
+.layer.focus .tags span{background:rgba(233,227,214,.12);color:var(--deepink)}
+.layer.focus .nm::after{content:"Main focus";display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:#0F1722;background:#B9CCEA;border-radius:4px;padding:1px 6px;vertical-align:2px}
+@media(max-width:900px){.layer{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* expertise */
+.exp{background:var(--deep);color:var(--deepink);border-top:0}
+.exp h2,.exp h3{color:var(--deepink)}
+.exp .lede{color:var(--deepmute)}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.area{border-top:1px solid rgba(233,227,214,.25);padding-top:20px}
+.area .say{color:var(--deepmute);font-size:16.5px;margin-bottom:12px}
+.area ul{margin:0;padding-left:18px;font-size:16px}
+.area li{margin-bottom:8px}
+.area li::marker{color:#8DB2E8}
+.area li b{font-family:"Schibsted Grotesk",sans-serif;font-weight:600}
+.area .proof{font-family:"Schibsted Grotesk",sans-serif;font-size:14.5px;margin-top:10px}
+.area .proof a{color:#B9CCEA}
+@media(max-width:860px){.areas{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.prose p{max-width:66ch}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px;margin-top:28px}
+.ways div{border-top:2px solid var(--ink);padding-top:12px}
+.ways p{margin:0;font-size:16px;color:var(--mute)}
+@media(max-width:700px){.ways{grid-template-columns:minmax(0,1fr)}}
+/* explore */
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.go a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border-radius:12px;padding:20px 22px;min-height:150px}
+.go a:hover{background:var(--panel2)}
+.go a h3{font-size:20px;margin-bottom:6px}
+.go a h3::after{content:" \2192";color:var(--acc)}
+.go a p{margin:0;font-size:15.5px;color:var(--mute)}
+@media(max-width:900px){.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.go{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="hero"><div class="wrap grid">
+  <div>
+    <h1>Darshan Lahamage</h1>
+    <p class="pos">Machine learning engineer building production LLM systems end to end.</p>
+    <p class="sup">I work across the whole path from model to product: fine-tuning and evaluating models, the MLOps pipelines that ship them, and the agent harnesses that put them to work for clients in healthcare, finance and telecom.</p>
+    <div class="links"><a class="btn fill" href="experience.html">See my work</a><a class="btn" href="research.html">Research</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <ul class="glance" aria-label="At a glance">
+    <li><span>Role</span><span>ML Engineer, Quantiphi</span></li>
+    <li><span>In production</span><span>Nearly 3 years</span></li>
+    <li><span>Domains</span><span>Healthcare, finance, telecom</span></li>
+    <li><span>Clouds</span><span>GCP, AWS, Snowflake</span></li>
+    <li><span>Research</span><span>Adversarial ML, interpretability</span></li>
+  </ul>
+</div></section>
+
+<section class="stack"><div class="wrap frame">
+  <div class="cap"><h2>Where I work in the ML stack</h2><p>From GPU kernels to client-facing agents. Every layer below has something I have built and run, not just used.</p></div>
+  <div class="layers">
+    <div class="layer"><div class="nm">Products<small>what clients use</small></div><div class="what">Agent deployments for clinical research, finance and telecom teams; multi-day analysis workflows cut to hours.</div><div class="tags"><span>Client delivery</span><span>Scoping to handover</span></div></div>
+    <div class="layer focus"><div class="nm">Agent harness<small>orchestration and control</small></div><div class="what">Supervisor-worker orchestration, MCP tools, model routing, context and cache management, guardrails, human checkpoints.</div><div class="tags"><span>LangGraph</span><span>MCP</span><span>Redis</span><span>Firestore</span></div></div>
+    <div class="layer"><div class="nm">Retrieval and data<small>what agents can see</small></div><div class="what">Hybrid RAG over 100K+ documents; governed access to multi-terabyte warehouses with NL2SQL under RBAC.</div><div class="tags"><span>Hybrid search</span><span>Snowflake Cortex</span></div></div>
+    <div class="layer"><div class="nm">Models<small>adapting and evaluating</small></div><div class="what">Fine-tuned transformers for rare-class detection with token-level explanations; parameter-efficient tuning and preference optimisation.</div><div class="tags"><span>Hugging Face</span><span>LoRA / PEFT</span><span>DPO</span></div></div>
+    <div class="layer"><div class="nm">Pipelines and MLOps<small>shipping and operating</small></div><div class="what">Training and deployment pipelines with eval gates, versioning, CI/CD and drift monitoring on Kubernetes and Cloud Run.</div><div class="tags"><span>Vertex AI</span><span>Kubeflow</span><span>MLflow</span><span>Terraform</span></div></div>
+    <div class="layer"><div class="nm">Training and serving<small>making it fast</small></div><div class="what">Distributed mixed-precision training and attention-optimised serving with dynamic batching.</div><div class="tags"><span>DDP</span><span>bf16</span><span>FlashAttention</span><span>vLLM</span></div></div>
+    <div class="layer"><div class="nm">Kernels and hardware<small>close to the metal</small></div><div class="what">Fused Triton kernels for a LLaMA-style inference engine; GPU and TPU capacity sized against cost.</div><div class="tags"><span>Triton</span><span>CUDA</span><span>GPU / TPU</span></div></div>
+  </div>
+</div></section>
+
+<section class="band exp"><div class="wrap">
+  <h2>What I know well</h2>
+  <p class="lede">Four areas I can go deep on, with the work that backs each one.</p>
+  <div class="areas">
+    <div class="area"><h3>Agentic systems</h3>
+      <p class="say">Turning a model into an agent that a regulated business can trust with real work.</p>
+      <ul>
+        <li><b>Harness architecture.</b> Orchestration patterns, tool and MCP design, skills, routing by task and cost, human-in-the-loop checkpoints.</li>
+        <li><b>Context engineering.</b> What enters the context window, when it leaves, and how: trimming, compaction, on-demand hydration of tool output, session memory.</li>
+        <li><b>Cost.</b> Prompt-cache-aware request layout, caches at the model, session and tool-result levels, and cost per successful task as the number that matters.</li>
+        <li><b>Safety.</b> Tenant isolation, least-privilege identities, allowlisted SQL, PII masking, guardrails that fall back deterministically.</li>
+      </ul>
+      <p class="proof">Backed by: <a href="experience.html#harness">the agentic harness</a>, <a href="projects.html#cache-it">cache_it</a></p></div>
+    <div class="area"><h3>LLMs and models</h3>
+      <p class="say">Choosing, adapting and proving models for narrow, high-stakes tasks.</p>
+      <ul>
+        <li><b>Fine-tuning.</b> Encoder classifiers and decoder LLMs, LoRA and PEFT, preference optimisation from DPO to RLHF.</li>
+        <li><b>Rare classes.</b> Finding scarce positives where a miss is costly, and measuring success by recall rather than accuracy.</li>
+        <li><b>Explainability.</b> Token-level attribution so domain experts can check why a model decided.</li>
+        <li><b>Retrieval and evaluation.</b> Hybrid lexical and dense retrieval, recall-based evaluation, accuracy and faithfulness suites.</li>
+      </ul>
+      <p class="proof">Backed by: <a href="experience.html#clinical-nlp">clinical NLP</a>, <a href="experience.html#rag">hybrid RAG</a>, <a href="research.html">research</a></p></div>
+    <div class="area"><h3>Production ML and MLOps</h3>
+      <p class="say">Getting models from a notebook to a monitored service, and keeping them there.</p>
+      <ul>
+        <li><b>Pipelines.</b> Training and deployment pipelines on Vertex AI and Kubeflow, tracked and versioned with MLflow.</li>
+        <li><b>Release.</b> CI/CD with evaluation gates, containerised serving on Kubernetes and Cloud Run, infrastructure as code with Terraform.</li>
+        <li><b>Operation.</b> Drift monitoring, and GPU and TPU capacity sized against cost.</li>
+        <li><b>Data platforms.</b> MLOps on Snowflake, including training on its GPU clusters and serving warehouse data to agents.</li>
+      </ul>
+      <p class="proof">Backed by: <a href="experience.html#mlops">MLOps pipelines</a>, <a href="experience.html#platform">ML platform on GCP</a></p></div>
+    <div class="area"><h3>ML systems and performance</h3>
+      <p class="say">Knowing where the time and memory go, and getting them back.</p>
+      <ul>
+        <li><b>Training.</b> Data-parallel training with mixed precision and the throughput tuning around it.</li>
+        <li><b>Inference.</b> FlashAttention, KV caching, batching strategies and serving with vLLM.</li>
+        <li><b>Kernels.</b> Fused Triton kernels and the memory-traffic reasoning behind them.</li>
+        <li><b>Robustness.</b> Adversarial training and its effect on what a model attends to.</li>
+      </ul>
+      <p class="proof">Backed by: <a href="experience.html#performance">training and serving</a>, <a href="projects.html#triton">Triton engine</a></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div><h2>About</h2><p class="lede">Engineer first, researcher on the side.</p></div>
+  <div class="prose">
+    <p>I joined Quantiphi in 2024 on the ML platform side, running GCP infrastructure for a MedTech client: pipelines, CI/CD, and GPU and TPU capacity. That taught me how production ML actually fails, usually somewhere between the model and the infrastructure around it.</p>
+    <p>Since mid-2025 I have been a machine learning engineer, and most of my work is an agentic harness that runs as an internal product. Client agents for clinical research, finance and telecom are built on it, so its context handling, cost, data access and safety decide whether those deployments hold up. I have been client-facing the whole way, from scoping requirements to handover.</p>
+    <p>Outside client work I study how adversarial training changes model explanations, write inference code in Triton, and publish open-source tools for people building agent harnesses.</p>
+    <div class="ways">
+      <div><h4>Measure before optimising</h4><p>A saving only counts if the task still succeeds. I judge changes by cost per successful task, over repeated runs.</p></div>
+      <div><h4>Accuracy is the constraint</h4><p>In clinical and financial work a confident wrong answer costs more than a slow one. Cost and speed are optimised inside that limit.</p></div>
+      <div><h4>Design the whole system</h4><p>Context, caching, data access and safety interact. Fixing one in isolation usually moves the problem somewhere else.</p></div>
+      <div><h4>Write it down</h4><p>I turn what I learn into guides, reference notes and open-source tools, so the next person starts further ahead.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Explore</h2>
+  <p class="lede" style="margin-bottom:28px">Each part of my work, in depth.</p>
+  <div class="go">
+    <a href="experience.html"><h3>Experience</h3><p>Case studies from Quantiphi: the agent harness, context engineering, governed data access, clinical NLP and MLOps.</p></a>
+    <a href="projects.html"><h3>Projects</h3><p>Open-source and hackathon work: cache_it, a Triton inference engine, and ClearRead.</p></a>
+    <a href="research.html"><h3>Research</h3><p>The spectral tradeoff in adversarial training, an essay on agent cost, and my IEEE papers.</p></a>
+    <a href="writing.html"><h3>Writing</h3><p>Long-form technical posts on agent caching and GPU inference.</p></a>
+    <a href="background.html"><h3>Background</h3><p>Education, certifications, and what I do outside work.</p></a>
+    <a href="#contact"><h3>Contact</h3><p>Email, GitHub and LinkedIn.</p></a>
+  </div>
+</div></section>
