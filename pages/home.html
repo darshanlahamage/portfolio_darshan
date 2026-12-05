@@ -24,7 +24,7 @@
 .glance::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--acc);border-radius:2px;animation:gl-bar 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards}
 .glance div{animation:gl-in .5s cubic-bezier(.2,.7,.2,1) both}
 .glance div:nth-child(1){animation-delay:.15s}.glance div:nth-child(2){animation-delay:.25s}.glance div:nth-child(3){animation-delay:.35s}
-.glance div:nth-child(4){animation-delay:.45s}.glance div:nth-child(5){animation-delay:.55s}.glance div:nth-child(6){animation-delay:.65s}
+.glance div:nth-child(4){animation-delay:.45s}.glance div:nth-child(5){animation-delay:.55s}.glance div:nth-child(6){animation-delay:.65s}.glance div:nth-child(7){animation-delay:.75s}
 .glance .h{visibility:hidden}
 .glance .cur{display:inline-block;width:1.5px;height:1em;margin-left:1px;vertical-align:-.15em;background:var(--acc);animation:gl-blink .9s steps(1) infinite}
 @keyframes gl-in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
@@ -134,11 +134,12 @@
     <div><dt>Cloud</dt><dd>GCP (2&times; certified), AWS, Snowflake</dd></div>
     <div><dt>Education</dt><dd>B.Tech, SPIT Mumbai, class of 2024</dd></div>
     <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+917020772376">+91 70207 72376</a></dd></div>
   </dl>
   <script>
   {
     // Type each value once on load; the untyped rest stays in place, hidden, so nothing shifts.
-    const dds=[...document.querySelectorAll('.glance dd')];
+    const dds=[...document.querySelectorAll('.glance dd')].map(d=>d.querySelector('a')||d);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       const texts=dds.map(d=>d.textContent);
       dds.forEach(d=>d.textContent='');

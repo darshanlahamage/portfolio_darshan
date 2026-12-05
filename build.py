@@ -100,7 +100,10 @@ FOOT = """
 </main>
 <footer class="foot" id="contact"><div class="wrap">
   <h2>Get in touch</h2>
-  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com <span aria-hidden="true">&rarr;</span></a>
+  <div class="reach">
+    <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com <span aria-hidden="true">&rarr;</span></a>
+    <a class="mail" href="tel:+917020772376">+91 70207 72376 <span aria-hidden="true">&rarr;</span></a>
+  </div>
   <div class="links">
     <a href="https://github.com/darshanlahamage"><!--b:github-->GitHub</a>
     <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/"><!--i:linkedin-->LinkedIn</a>
