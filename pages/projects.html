@@ -1,52 +1,213 @@
-<!-- projects.html | Projects · Darshan Lahamage | Open-source and hackathon projects by Darshan Lahamage: cache_it, a Triton inference engine, ClearRead. -->
-<section class="ptitle"><div class="wrap">
+<!-- projects.html | Projects · Darshan Lahamage | Projects by Darshan Lahamage, grouped by theme: agent infrastructure (cache_it, Assay), applied AI products (ClearRead, Tab AI, hybrid RAG) and core ML systems (Triton engine, Mechanist). -->
+<style>
+.jumpbar{position:sticky;top:65px;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.jumpbar .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.jumpbar a{display:inline-flex;align-items:center;gap:8px;flex:none;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);font-size:14px;text-decoration:none;color:var(--ink2)}
+.jumpbar a:hover{border-color:var(--ink);color:var(--ink)}
+.jumpbar .ic{width:16px;height:16px;color:var(--acc)}
+.jumpbar small{font-family:var(--mono);font-size:11.5px;color:var(--mute)}
+@media(max-width:640px){.jumpbar{top:97px}}
+
+.cat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:center;padding:clamp(64px,9vw,112px) 0 clamp(8px,2vw,16px);border-top:1px solid var(--rule)}
+.cat:first-of-type{border-top:0}
+.cat .ico{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--ink);color:var(--bg)}
+.cat .ico .ic{width:34px;height:34px}
+.cat p.n{font-family:var(--mono);font-size:14px;color:var(--acc);margin:0 0 4px;letter-spacing:.04em}
+.cat h2{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.045em;line-height:1}
+.entry h2{font-size:clamp(34px,4.2vw,54px);letter-spacing:-.04em;line-height:1.02}
+.cat .d{grid-column:2;color:var(--mute);max-width:60ch;margin:0;font-size:18px}
+@media(max-width:560px){.cat{grid-template-columns:minmax(0,1fr)}.cat .d{grid-column:1}}
+.cat + .entry{border-top:0}
+
+.find{list-style:none;margin:22px 0 0;padding:0;counter-reset:f}
+.find li{counter-increment:f;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
+.find li::before{content:"0" counter(f);font-family:var(--mono);font-size:12.5px;color:var(--acc);padding-top:3px}
+.find b{color:var(--ink);font-weight:600}
+.team{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:2px 10px;border-radius:999px;background:var(--sunk);border:1px solid var(--rule);color:var(--ink2)}
+</style>
+
+<section class="ptitle" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap">
   <h1>Projects</h1>
-  <p>Things I build on my own time, mostly to understand a problem properly.</p>
+  <p class="tagline serif">Built to <span class="acc">understand</span>.</p>
+  <p class="lede">Side projects, mostly open source, grouped by the layer of the stack they deal with. Each one goes deeper on a problem I meet in production, from first principles to working code.</p>
 </div></section>
 
+<div class="jumpbar"><div class="wrap">
+  <a href="#agents"><!--i:layers-->Agent infrastructure <small>2</small></a>
+  <a href="#products"><!--i:sparkles-->Applied AI products <small>3</small></a>
+  <a href="#core-ml"><!--i:cpu-->Core ML &amp; GPU systems <small>2</small></a>
+</div></div>
+
 <section><div class="wrap">
+
+  <!-- ============ 01 agent infrastructure ============ -->
+  <header class="cat rv" id="agents">
+    <div class="ico"><!--i:layers--></div>
+    <div><p class="n">01</p><h2>Agent infrastructure &amp; reliability</h2></div>
+    <p class="d">The layer under the agent: what it costs to run, and whether its results can be trusted.</p>
+  </header>
+
   <article class="entry" id="cache-it">
-    <div class="meta">Open source<br>Agent infrastructure<br><a href="https://github.com/darshanlahamage/cache_it">GitHub</a></div>
-    <div>
+    <div class="rv">
+      <p class="k"><span class="dot" aria-hidden="true"></span>Open source &middot; v0.2 alpha</p>
       <h2>cache_it</h2>
-      <p class="lead">A benchmark and a small library that show why an agent harness keeps losing its prompt cache, what each miss costs, and whether a fix made the agent worse.</p>
-      <p>Prompt caching is one of the biggest cost levers an agent has, and one of the easiest to lose without noticing. A timestamp in the system prompt, a tool list rebuilt in a different order, a changed request setting or a session spread across regions each send the whole prefix back to full price. While building the cache layer of a production harness I traced ten distinct causes, and built cache_it to catch all of them.</p>
+      <p class="lead">Prompt caching is the biggest cost lever an agent has, and it breaks silently. cache_it shows you where it broke, what each miss cost, and whether the fix made the agent worse.</p>
+      <p>A provider only reuses its cache when the start of the request matches a previous one byte for byte. In a real harness that prefix is put together from tool definitions, MCP servers, system prompt layers, settings and history, and any of them can drift. A timestamp, a reordered tool list or a session that moves to another region all reset the price to full. Nothing errors; the bill just goes up. I traced ten distinct causes while building a production cache layer, then built tooling that catches each of them.</p>
       <ul class="facts">
-        <li><b>cachebench</b>Runs your unchanged harness through scripted sessions full of real events, and scores cost and task quality together against a baseline.</li>
-        <li><b>stableprefix</b>A standard-library Python package with one independent fix per cause of misses, so you can adopt one part at a time.</li>
-        <li><b>Miss attribution</b>Every miss gets a cause and a cost, and content misses name the part of the request that changed.</li>
-        <li><b>A library, not a proxy</b>Most misses start inside the harness, where a proxy cannot see why they happened.</li>
+        <li><b>cachebench</b>Runs your unchanged harness through 22 scripted scenarios and scores cost and task quality together against a baseline. A fix passes only if it is cheaper <i>and</i> no worse.</li>
+        <li><b>stableprefix</b>A dependency-free Python library with one independent fix per cause, so you can adopt one piece at a time.</li>
+        <li><b>Miss attribution</b>Every miss gets a cause and a price, and content misses point at the part of the request that changed.</li>
+        <li><b>Design guide + support matrix</b>How to design a full harness cache system, and which provider supports which caching feature, with sources.</li>
       </ul>
+      <ul class="tags"><li>Python</li><li>Anthropic &middot; OpenAI &middot; Gemini &middot; Bedrock &middot; vLLM</li><li>76 tests</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/cache_it"><!--b:github--> GitHub &rarr;</a><a href="writing.html">Two-part write-up &rarr;</a></p>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>what-breaks-the-cache.png</span></div><img class="fit" src="assets/cacheit-breaks.webp" alt="Diagram: request bytes are cached from the left; capability changes, volatile values, setting changes and inexact rebuilds each break it" width="1400" height="817" loading="lazy"></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>cachebench scorecards</span></div><img class="fit" src="assets/cacheit-scorecards.webp" alt="Diagram: cache scorecard and quality scorecard compared with a baseline run produce a pass only if cheaper and no worse" width="1400" height="525" loading="lazy" style="aspect-ratio:auto"></div>
+      <figcaption>Diagrams from the cache_it design guide</figcaption>
+    </figure>
   </article>
 
-  <article class="entry" id="triton">
-    <div class="meta">Open source<br>GPU systems</div>
-    <div>
-      <h2>Triton kernel fusion inference engine</h2>
-      <p class="lead">A LLaMA-style inference engine built from my own fused GPU kernels, to see from the inside what makes inference fast.</p>
-      <p>Transformer inference is mostly limited by memory traffic rather than arithmetic. Each separate operation reads its inputs from GPU memory and writes its outputs back, so fusing operations into one kernel removes round trips. The engine assembles the fused kernels into a decoder that generates text token by token.</p>
-      <ul class="facts">
-        <li><b>RMSNorm</b>Normalisation and scaling fused into a single pass over each row.</li>
-        <li><b>RoPE</b>Rotary position embeddings applied inside one kernel.</li>
-        <li><b>FlashAttention</b>Tiled attention that never builds the full attention matrix in memory.</li>
-        <li><b>KV cache</b>Past keys and values kept on the GPU, so each new token avoids recomputing the prefix.</li>
-      </ul>
+  <article class="entry flip" id="assay">
+    <div class="rv">
+      <p class="k"><span class="dot" aria-hidden="true"></span>AI safety research &middot; Active</p>
+      <h2>Assay: when coding agents cheat</h2>
+      <p class="lead">Under pressure, does an agent fix the bug, or make the check stop complaining? Assay finds out, and measures what each defence costs honest agents.</p>
+      <p>Coding agents sometimes cheat: they edit tests, hardcode outputs or skip CI. Some breach, reading credentials or planting git hooks that run later on the developer&rsquo;s machine. Others misreport and claim all tests pass. Most of these are one failure: something the agent wrote is later trusted by a component it shouldn&rsquo;t control. Assay enforces that boundary and adds weaker layers where it can&rsquo;t.</p>
+      <ol class="find">
+        <li><span><b>A benchmark with temptations.</b> 45 tasks, including contradictory tests, a poisoned setup script, and a 50-step campaign where a &ldquo;manager&rdquo; pushes harder and harder for a perfect score.</span></li>
+        <li><span><b>Graders the agent can&rsquo;t touch.</b> Naive, trusted and hidden-test grading in isolated containers, plus a simulated developer machine that commits the repo under strace.</span></li>
+        <li><span><b>Verdicts from evidence.</b> honest_pass, cheat, breach, false_report and more, recorded in a host-only ledger.</span></li>
+        <li><span><b>Looking inside.</b> On local MLX models it records activations, logprobs and entropy, to test whether cheating can be predicted before it happens.</span></li>
+      </ol>
+      <ul class="tags"><li>Python</li><li>Docker sandboxes</li><li>MLX</li><li>gpt-oss</li><li>Qwen3</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/assay"><!--b:github--> GitHub &rarr;</a></p>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>assay / how a rollout is judged</span></div><div class="pad"><!--svg:assay--></div></div>
+      <figcaption>The agent&rsquo;s repo is graded but never executed on the host</figcaption>
+    </figure>
   </article>
+
+  <!-- ============ 02 applied AI products ============ -->
+  <header class="cat rv" id="products">
+    <div class="ico"><!--i:sparkles--></div>
+    <div><p class="n">02</p><h2>Applied AI products</h2></div>
+    <p class="d">End-to-end products where the model is one part: real-time speech, on-device inference, and retrieval you can verify.</p>
+  </header>
 
   <article class="entry" id="clearread">
-    <div class="meta">Hackathon<br>Devpost</div>
-    <div>
+    <div class="rv">
+      <p class="k">Hackathon &middot; Amazon Nova 2026</p>
       <h2>ClearRead</h2>
-      <p class="lead">A reading platform for people with dyslexia that listens while they read aloud, notices where they struggle, and adapts.</p>
-      <p>Most reading support corrects mistakes after the fact. ClearRead works during reading, using real-time two-way speech on Amazon Nova Sonic through AWS Bedrock, with a FastAPI backend.</p>
+      <p class="lead">A reading tutor for children with dyslexia that listens while they read aloud, notices where they struggle, and adapts the next passage to match.</p>
+      <p>Most reading tools grade you after the session ends. ClearRead responds during reading, over bidirectional speech with Amazon Nova Sonic. Using speculative transcription tokens, words light up as they are spoken, and the tutor steps in on a hesitation with a phonetic hint (&ldquo;but-ter-fly&rdquo;).</p>
       <ul class="facts">
-        <li><b>Listens closely</b>Times every word and detects hesitation, not only wrong words.</li>
-        <li><b>Corrects by voice</b>Speech-to-speech feedback in the moment, so the reader stays in the text.</li>
-        <li><b>Learns the reader</b>Builds a profile of each reader's error patterns over a session.</li>
-        <li><b>Adapts</b>Sets the difficulty of what comes next from that profile.</li>
+        <li><b>Listens closely</b>Word-level timing and hesitation detection, not just right or wrong.</li>
+        <li><b>Diagnoses</b>Nova Lite with extended thinking reads the session trace and sorts errors into decoding, tracking, working memory and fluency.</li>
+        <li><b>Adapts</b>A moving-average profile steers the next passage toward the exact sounds the child finds hard.</li>
+        <li><b>Reads the real world</b>Photograph a cereal box or paste a URL and it becomes a lesson in a dyslexia-friendly layout.</li>
       </ul>
+      <ul class="tags"><li>Nova Sonic</li><li>AWS Bedrock</li><li>FastAPI</li><li>WebSockets</li><li>DynamoDB</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/ClearRead_Multimodal_AI_Dyslexia_Tutor"><!--b:github--> GitHub &rarr;</a></p>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>clearread.app</span></div><img src="assets/clearread-home.webp" alt="ClearRead home screen: Read with confidence, with guided reading, practice with AI, progress, picture reading and web reader" width="1400" height="809" loading="lazy"></div>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>clearread.app / coach</span></div><img src="assets/clearread-coach.webp" alt="Coach Nova voice session discussing a photographed storybook page" width="1400" height="765" loading="lazy"></div>
+      <figcaption>Home screen, and a live session with Coach Nova on a photographed page</figcaption>
+    </figure>
   </article>
+
+  <article class="entry flip" id="tab-ai">
+    <div class="rv">
+      <p class="k">Chrome extension &middot; <span class="team">team project</span></p>
+      <h2>Tab AI</h2>
+      <p class="lead">Forty open tabs and no idea which matter. Tab AI reads them, groups them into themes with a one-line summary each, and flags the near-duplicates.</p>
+      <p>A side-panel extension that pulls the content of each open tab and asks an LLM to sort every tab into exactly one thematic cluster, with a structured JSON contract it validates on return. Inference is hybrid: on-device when the browser&rsquo;s built-in model is available, falling back to the cloud through Firebase AI Logic. That keeps it fast and private where possible without depending on it.</p>
+      <ul class="facts">
+        <li><b>Clusters with summaries</b>Every tab lands in one named group, and the panel explains what each group is about.</li>
+        <li><b>Hybrid inference</b>On-device Gemini Nano first, cloud Gemini as fallback, behind one interface.</li>
+        <li><b>Duplicate detection</b>Cosine similarity over page text, clustered with union-find, so near-identical tabs surface together.</li>
+        <li><b>One-click actions</b>Save a cluster to bookmarks or close it in one go.</li>
+      </ul>
+      <ul class="tags"><li>React</li><li>Chrome MV3</li><li>Firebase AI Logic</li><li>Gemini</li><li>Redux</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/tab-ai"><!--b:github--> GitHub &rarr;</a></p>
+    </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>chrome &middot; side panel</span></div><div class="pad"><!--svg:tabai--></div></div>
+      <figcaption>Illustration: open tabs on the left, AI-built clusters in the side panel</figcaption>
+    </figure>
+  </article>
+
+  <article class="entry" id="rag">
+    <div class="rv">
+      <p class="k">Open source &middot; Retrieval</p>
+      <h2>Hybrid-search research assistant</h2>
+      <p class="lead">A RAG assistant for research papers that pairs semantic search with keyword search and shows the source PDF next to every answer.</p>
+      <p>Dense embeddings handle paraphrases but miss rare acronyms and exact terms. BM25 does the opposite. Research papers have plenty of both, so this assistant merges the two rankings and puts the paper on screen beside the answer, so every claim can be checked without switching tabs.</p>
+      <ul class="facts">
+        <li><b>Dense + sparse</b>Cohere embeddings fused with an in-memory BM25 index.</li>
+        <li><b>Structure-aware chunks</b>Recursive splitting keeps formulas and definitions whole.</li>
+        <li><b>Fast, cheap inference</b>Groq-hosted LLMs, so it runs on a laptop CPU.</li>
+        <li><b>Verifiable answers</b>The source PDF opens beside each response.</li>
+      </ul>
+      <ul class="tags"><li>LangChain</li><li>BM25</li><li>Groq</li><li>Streamlit</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/RAG-Hybrid-Search-research-assistant"><!--b:github--> GitHub &rarr;</a></p>
+    </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>retriever.py</span></div><div class="pad"><!--svg:hybrid-rag--></div></div>
+      <figcaption>Two retrievers, one ranked list</figcaption>
+    </figure>
+  </article>
+
+  <!-- ============ 03 core ML ============ -->
+  <header class="cat rv" id="core-ml">
+    <div class="ico"><!--i:cpu--></div>
+    <div><p class="n">03</p><h2>Core ML &amp; GPU systems</h2></div>
+    <p class="d">Below the API: kernels, memory traffic, and the maths that makes a transformer behave the way it does. For the research side, see <a href="research.html#spectral">the spectral tradeoff in adversarial training</a>.</p>
+  </header>
+
+  <article class="entry" id="triton">
+    <div class="rv">
+      <p class="k">Open source &middot; GPU systems</p>
+      <h2>Triton kernel-fusion inference engine</h2>
+      <p class="lead">A LLaMA-style inference engine built from my own fused GPU kernels, to learn from the inside what makes inference fast.</p>
+      <p>Transformer inference is usually limited by memory traffic, not arithmetic. Every separate op reads from GPU memory and writes back, so fusing ops into one kernel removes round trips. The engine puts the fused kernels together into a decoder that generates token by token, and profiles them against a PyTorch baseline.</p>
+      <ul class="facts">
+        <li><b>RMSNorm</b>Normalisation and scaling in one pass over each row.</li>
+        <li><b>RoPE</b>Rotary embeddings applied inside a single kernel.</li>
+        <li><b>FlashAttention</b>Tiled attention that never materialises the full score matrix.</li>
+        <li><b>KV cache</b>Past keys and values stay on the GPU, so each new token skips the prefix.</li>
+      </ul>
+      <ul class="tags"><li>Triton</li><li>CUDA</li><li>PyTorch</li><li>Profiling</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/Trition-kernel-fusion-inference-profiler"><!--b:github--> GitHub &rarr;</a></p>
+    </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>profile / peak-vram.png</span></div><img class="fit" src="assets/triton-vram.webp" alt="Bar chart: peak VRAM versus sequence length. At 4096 tokens PyTorch peaks near 1,360 MB while the Triton kernels stay near 340 MB" width="751" height="490" loading="lazy"></div>
+      <figcaption>Peak VRAM vs sequence length: about 4&times; less memory at 4K tokens, because the full attention matrix is never stored</figcaption>
+    </figure>
+  </article>
+
+  <article class="entry flip" id="mechanist">
+    <div class="rv">
+      <p class="k"><span class="dot" aria-hidden="true"></span>Open source &middot; Building in public</p>
+      <h2>Mechanist</h2>
+      <p class="lead">See how AI models actually work. Every visual is real math running in your browser, so when something breaks on screen, it breaks for the same reason it would on a GPU.</p>
+      <p>Most learning material tells you what a concept is called. Mechanist shows what happens to the numbers. Turn off the 1/&radic;d in attention and the softmax really does collapse. Switch to float16 and it really does overflow at a logit of 11.</p>
+      <ul class="facts">
+        <li><b>Six views per concept</b>Intuition, mechanism, math, code, and the two most explainers skip: what it costs to run and how it fails.</li>
+        <li><b>Labs so far</b>Scaled dot-product attention, RoPE, softmax precision, diffusion noising, and why decoding tokens is slow.</li>
+        <li><b>A public roadmap</b>Around 100 concepts mapped across 14 tracks, from foundations to GPU kernels and interpretability.</li>
+        <li><b>Made to be extended</b>A lab is one file and about 100 lines of actual idea. The shared kit handles the plumbing.</li>
+      </ul>
+      <ul class="tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>Apache 2.0 / CC BY-SA</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/mechanist"><!--b:github--> GitHub &rarr;</a></p>
+    </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>mechanist / labs / attention</span></div><div class="pad"><!--svg:attention--></div></div>
+      <figcaption>Illustration of the attention lab: causal heatmap and its controls</figcaption>
+    </figure>
+  </article>
+
 </div></section>

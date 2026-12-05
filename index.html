@@ -3,142 +3,354 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Darshan Lahamage</title>
-<meta name="description" content="Darshan Lahamage, machine learning engineer: production ML, LLM systems and agent infrastructure.">
+<title>Darshan Lahamage · AI / ML Engineer</title>
+<meta name="description" content="Darshan Lahamage, AI/ML engineer: LLM fine-tuning, hybrid RAG, distributed training and serving, MLOps and CI/CD, and production agent harnesses.">
+<meta property="og:title" content="Darshan Lahamage · AI / ML Engineer">
+<meta property="og:description" content="Darshan Lahamage, AI/ML engineer: LLM fine-tuning, hybrid RAG, distributed training and serving, MLOps and CI/CD, and production agent harnesses.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111312'/%3E%3Ccircle cx='23' cy='9' r='3.2' fill='%23F0592F'/%3E%3Ctext x='6' y='24' font-family='Arial' font-weight='700' font-size='17' fill='%23F6F5F1'%3Edl%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="me" href="index.html">Darshan Lahamage</a>
-  <nav aria-label="Pages"><a href="index.html" aria-current=page>Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="writing.html">Writing</a></nav>
+  <a class="me" href="index.html"><span class="mark" aria-hidden="true">dl</span>Darshan Lahamage</a>
+  <nav aria-label="Pages"><a href="index.html" aria-current=page>Home</a><a class="jump" href="#experience">Experience</a><a class="jump" href="#education">Education</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="writing.html">Writing</a></nav>
+  <a class="cv" href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a>
 </div></header>
+<main id="main">
 <style>
-.hero{padding:clamp(72px,12vw,168px) 0 clamp(56px,8vw,104px)}
-.hero h1{font-size:clamp(60px,13vw,168px);line-height:.88;letter-spacing:-.055em;margin:0;font-weight:600}
-.hero .title{font-family:"Instrument Sans",sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:-.02em;color:var(--acc);margin:clamp(20px,3vw,32px) 0 clamp(36px,5vw,56px)}
-.hero .sum{max-width:40em}
-.hero .sum p{font-size:clamp(19px,1.75vw,22px);line-height:1.6}
-.hero .sum p:first-child{font-size:clamp(23px,2.3vw,30px);line-height:1.4;letter-spacing:-.01em}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:1px solid var(--ink)}
-.kit h4{font-size:15px;margin:0 0 6px;letter-spacing:-.005em}
-.kit p{font-size:16px;color:var(--mute);margin:0;line-height:1.55}
-@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr);gap:18px}}
+/* Home. One layout throughout: a narrow label column (number, title, note) beside the content.
+   Neutral surfaces and hairlines; the accent is reserved for small markers and links. */
 
-.co{font-family:"Instrument Sans",sans-serif;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.025em;margin:0 0 4px}
-.cosub{font-family:"Instrument Sans",sans-serif;font-size:15.5px;color:var(--mute);margin-bottom:clamp(28px,4vw,44px)}
-.role{position:relative;padding-left:28px;padding-bottom:clamp(28px,4vw,48px);border-left:1px solid var(--rule)}
+/* hero */
+.hero{padding:clamp(56px,9vw,112px) 0 clamp(48px,6vw,72px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(36px,6vw,88px);align-items:end}
+.status{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--mute);margin:0 0 28px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+.hero h1{font-size:clamp(44px,6.2vw,80px);line-height:.98;letter-spacing:-.05em;margin:0 0 22px;font-weight:600}
+.hero .role-line{font-size:clamp(21px,2.2vw,28px);line-height:1.3;letter-spacing:-.025em;color:var(--ink);margin:0 0 18px;font-weight:500;max-width:34ch}
+.hero .role-line em{font-style:normal;color:var(--acc-ink)}
+.hero .sub{font-size:clamp(16px,1.35vw,17.5px);line-height:1.7;color:var(--mute);max-width:40em;margin-bottom:32px}
+.hero .sub b{font-weight:500;color:var(--ink2)}
+
+/* at a glance */
+.glance{margin:0;padding:6px 22px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+.glance div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.5}
+.glance div:first-child{border-top:0}
+.glance dt{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.glance dd{margin:0;color:var(--ink)}
+.glance{position:relative;align-self:center}
+.glance::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--acc);border-radius:2px;animation:gl-bar 1.6s cubic-bezier(.2,.7,.2,1) .2s forwards}
+.glance div{animation:gl-in .5s cubic-bezier(.2,.7,.2,1) both}
+.glance div:nth-child(1){animation-delay:.15s}.glance div:nth-child(2){animation-delay:.25s}.glance div:nth-child(3){animation-delay:.35s}
+.glance div:nth-child(4){animation-delay:.45s}.glance div:nth-child(5){animation-delay:.55s}.glance div:nth-child(6){animation-delay:.65s}
+.glance .h{visibility:hidden}
+.glance .cur{display:inline-block;width:1.5px;height:1em;margin-left:1px;vertical-align:-.15em;background:var(--acc);animation:gl-blink .9s steps(1) infinite}
+@keyframes gl-in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@keyframes gl-bar{to{width:64px}}
+@keyframes gl-blink{50%{opacity:0}}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* results strip */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats div{padding:28px 22px 30px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(26px,2.8vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:10px}
+.stats b small{font-size:.6em;color:var(--mute);font-weight:500;letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--mute);line-height:1.5;display:block}
+@media(max-width:960px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.stats div:nth-child(-n+2){border-top:0}.stats div:last-child{grid-column:1/-1}}
+
+/* section layout */
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,5vw,80px)}
+.side{position:sticky;top:100px;align-self:start}
+.side h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1;margin:0 0 12px}
+.side p{color:var(--mute);font-size:15px;line-height:1.6;margin:0 0 14px;max-width:26ch}
+.side .more-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;color:var(--acc-ink);text-decoration:none}
+.side .more-link:hover{text-decoration:underline}
+.side .more-link .ic{width:15px;height:15px}
+.idx{font-family:var(--mono);font-size:12.5px;color:var(--acc-ink);letter-spacing:.04em;margin:0 0 12px}
+.subh{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:36px 0 4px}
+.subh:first-child{margin-top:0}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.side{position:static}.side p{max-width:none}}
+
+/* plain bullet list */
+.pts{margin:0;padding-left:18px;color:var(--ink2);font-size:16px;line-height:1.65}
+.pts li{padding:3px 0}
+.pts li::marker{color:var(--acc)}
+.pts b{font-weight:600;color:var(--ink)}
+
+/* experience */
+.org{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.org .logo{flex:none;width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--rule);display:grid;place-items:center;overflow:hidden}
+.org .logo .brand{width:24px;height:24px}
+.org .logo img{width:100%;height:100%;object-fit:cover}
+.org b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.3}
+.org span{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.role{position:relative;padding:0 0 40px 32px;border-left:1px solid var(--rule);margin-left:24px}
 .role:last-child{padding-bottom:0;border-left-color:transparent}
-.role::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
-.role.now::before{background:var(--acc)}
-.role h3{margin:0}
-.role .when{font-family:"Instrument Sans",sans-serif;font-size:15px;color:var(--mute);margin:2px 0 14px}
-.role .intro{font-size:18.5px;margin-bottom:18px;max-width:58ch}
-.work{margin:0;padding:0;list-style:none}
-.work li{padding:16px 0;border-top:1px solid var(--rule);font-size:17px;max-width:70ch}
-.work b{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:-.01em}
-.work em{font-style:normal;color:var(--acc);font-weight:500}
+.role::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--mute)}
+.role.now::before{border-color:var(--acc);background:var(--acc)}
+.rh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px}
+.rh h3{margin:0;font-size:19px}
+.rh .when{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0}
+.role .tags{margin-top:16px}
 
-.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.edu h3{margin-bottom:4px}
-.edu .where{font-family:"Instrument Sans",sans-serif;font-size:15.5px;color:var(--mute)}
-.edu ul{list-style:none;margin:0;padding:0}
-.edu li{padding:12px 0;border-top:1px solid var(--rule);font-size:17px}
-.edu li span{display:block;font-family:"Instrument Sans",sans-serif;font-size:14.5px;color:var(--mute)}
-@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+/* expertise */
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.lines b{font-weight:600;letter-spacing:-.01em}
+.lines span{color:var(--mute)}
+@media(max-width:520px){.lines li{grid-template-columns:minmax(0,1fr)}}
 
-.more a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 24px;padding:22px 0;border-top:1px solid var(--rule);text-decoration:none}
-.more a:last-child{border-bottom:1px solid var(--rule)}
-.more a span:first-child{font-family:"Instrument Sans",sans-serif;font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.1}
-.more a span:last-child{color:var(--mute);font-size:17px;text-align:right;max-width:34ch}
-.more a:hover span:first-child{color:var(--acc)}
-@media(max-width:700px){.more a{grid-template-columns:minmax(0,1fr)}.more a span:last-child{text-align:left}}
+/* projects: rows with a small preview */
+.projs{display:grid;gap:12px}
+.proj{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:center;padding:14px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s}
+.proj:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--rule));box-shadow:0 14px 32px -24px rgba(0,0,0,.3);color:inherit}
+.proj .thumb{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.proj .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.proj .thumb img.fit{object-fit:contain;padding:8px}
+.proj .k{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0 0 6px}
+.proj h3{display:flex;align-items:center;gap:8px;font-size:19px;margin:0 0 6px}
+.proj h3::after{content:"\2197";font-weight:400;color:var(--mute);transition:transform .2s,color .2s}
+.proj:hover h3::after{color:var(--acc);transform:translate(2px,-2px)}
+.proj p{color:var(--mute);font-size:15px;line-height:1.55;margin:0 0 12px}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}}
+
+/* credentials: one neutral item style for certificates and awards */
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.creds li{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
+.creds .mk{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--sunk);color:var(--ink2)}
+.creds .mk .brand,.creds .mk .ic{width:20px;height:20px}
+.creds b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.creds span{display:block;font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.45}
+@media(max-width:600px){.creds{grid-template-columns:minmax(0,1fr)}}
+
+/* toolbox */
+.kit{margin:0;padding:0;list-style:none}
+.kit > li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px 24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.kit > li:first-child{padding-top:0}
+.kit h3{margin:0;font-size:15.5px;line-height:1.5;letter-spacing:-.01em;padding-top:2px}
+@media(max-width:520px){.kit > li{grid-template-columns:minmax(0,1fr)}}
 </style>
 
-<section class="hero"><div class="wrap">
-  <h1>Darshan<br>Lahamage</h1>
-  <p class="title">Machine Learning Engineer</p>
-  <div class="sum">
-    <p>I build machine learning systems that have to hold up in production, from the models themselves to the agent infrastructure that lets LLMs act on real data.</p>
-    <p>My current work centres on agent harnesses: how agents are orchestrated, what enters their context and when it leaves, what each task really costs, and how data access and safety are enforced. I came to this from ML platform engineering, so I think about pipelines, evaluation and budgets before anything ships.</p>
-    <p>Outside of work I research how adversarial training affects model explanations, write GPU kernels in Triton, and publish tools and long-form writing for engineers building agents.</p>
-  </div>
-  <div class="kit">
-    <div><h4>LLMs and agents</h4><p>Agent orchestration, MCP, context engineering, prompt caching, model routing, RAG, fine-tuning with LoRA, DPO and RLHF</p></div>
-    <div><h4>Production ML and MLOps</h4><p>Training and deployment pipelines, evaluation gates, drift monitoring, Vertex AI, Kubeflow, MLflow, Kubernetes, Terraform</p></div>
-    <div><h4>ML systems</h4><p>PyTorch, distributed training, FlashAttention, vLLM, Triton kernels, on GCP, AWS and Snowflake</p></div>
-  </div>
-</div></section>
-
-<section class="sec" id="experience"><div class="wrap row">
-  <div class="label">Experience</div>
+<section class="hero"><div class="wrap grid">
   <div>
-    <p class="co">Quantiphi Analytics</p>
-    <p class="cosub">Mumbai · February 2024 to present</p>
+    <p class="status"><i aria-hidden="true"></i>Machine Learning Engineer at Quantiphi</p>
+    <h1>Darshan Lahamage</h1>
+    <p class="role-line">AI / ML engineer building <em>production agent harnesses</em>, and the models behind them: training, fine-tuning, retrieval and serving.</p>
+    <p class="sub">Close to three years building production AI for enterprise clients. I fine-tune <b>LLMs and transformer models</b>, build <b>hybrid RAG pipelines</b>, speed up <b>training and inference</b>, and ship it all through <b>MLOps and CI/CD</b> on GCP and AWS. Today most of that goes into <b>agent harnesses</b>: designing them, scaling them, and cutting their cost without losing quality.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:lahamagedarshan61@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get in touch</a>
+      <a class="btn" href="projects.html">View projects</a>
+      <a class="btn" href="https://github.com/darshanlahamage"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    </div>
+  </div>
 
-    <div class="role now">
-      <h3>Machine Learning Engineer</h3>
-      <p class="when">August 2025 to present</p>
-      <p class="intro">I build and own the agentic harness that client agents at Quantiphi run on, along with the models and data access behind them. Client work spans healthcare, finance and telecom, which I take from scoping through to handover.</p>
-      <ul class="work">
-        <li><b>The harness.</b> Supervisor-worker orchestration, MCP integrations, provider connectors, routing each task to a model by difficulty and cost, reusable skills and human sign-off for sensitive actions. Deployments built on it, including a causation-analysis platform for clinical researchers, turned <em>multi-day analysis workflows into hours</em>.</li>
-        <li><b>Context and cost.</b> Led the context engineering for long agent runs: layered compaction, tool output pulled in only when needed, session memory on Redis with a Firestore event log, and caching at the model, session and tool-result levels. This work grew into <a href="projects.html#cache-it">cache_it</a>.</li>
-        <li><b>Data access.</b> Agents query multi-terabyte Snowflake warehouses through semantic views and pre-computed aggregates exposed as MCP tools, with Cortex NL2SQL under multi-account RBAC and guarded writes, designed together with Snowflake's team.</li>
-        <li><b>Safety.</b> Controls built into the harness rather than each prompt: tenant-scoped sessions, row and column security, least-privilege identities, allowlisted SQL, PII masking, guardrails with deterministic fallbacks, and evaluation suites for accuracy and faithfulness.</li>
-        <li><b>Models and retrieval.</b> Fine-tuned ModernBERT to identify patients with rare lung diseases at <em>95% recall</em>, with token-level attribution so clinicians can see why. Hybrid retrieval over 100K+ documents at <em>89% top-5 recall</em>.</li>
-        <li><b>Training, serving and MLOps.</b> Distributed bf16 training cut a run from <em>47 to 18 hours</em>; FlashAttention serving with dynamic batching <em>halved latency</em>. Pipelines on Vertex AI, Kubeflow and MLflow with evaluation gates and drift monitoring made <em>releases 40% faster</em>.</li>
+  <dl class="glance" aria-label="At a glance">
+    <div><dt>Role</dt><dd>Machine Learning Engineer, Quantiphi</dd></div>
+    <div><dt>Focus</dt><dd>Agent harnesses, LLM fine-tuning, RAG, MLOps</dd></div>
+    <div><dt>Experience</dt><dd>~3 years in production AI</dd></div>
+    <div><dt>Cloud</dt><dd>GCP (2&times; certified), AWS, Snowflake</dd></div>
+    <div><dt>Education</dt><dd>B.Tech, SPIT Mumbai, class of 2024</dd></div>
+    <div><dt>Based in</dt><dd>Mumbai, India</dd></div>
+  </dl>
+  <script>
+  {
+    // Type each value once on load; the untyped rest stays in place, hidden, so nothing shifts.
+    const dds=[...document.querySelectorAll('.glance dd')];
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const texts=dds.map(d=>d.textContent);
+      dds.forEach(d=>d.textContent='');
+      const cur=document.createElement('span');cur.className='cur';
+      let i=0,n=0;
+      const tick=()=>{
+        if(i>=dds.length){setTimeout(()=>cur.remove(),1600);return}
+        const t=texts[i],d=dds[i];
+        d.innerHTML='';d.append(t.slice(0,n),cur);
+        const h=document.createElement('span');h.className='h';h.textContent=t.slice(n);d.append(h);
+        if(++n>t.length){d.textContent=t;if(i<dds.length-1)n=0;i++;if(i===dds.length)d.append(cur)}
+        setTimeout(tick,i<dds.length&&n===0?120:14);
+      };
+      dds.forEach((d,k)=>{d.textContent='';const h=document.createElement('span');h.className='h';h.textContent=texts[k];d.append(h)});
+      setTimeout(tick,500);
+    }
+  }
+  </script>
+</div></section>
+
+<section aria-label="Selected results"><div class="wrap">
+  <div class="stats rv">
+    <div><b>95<small>%</small></b><span>recall on rare lung-disease patients, with token-level explanations</span></div>
+    <div><b>89<small>%</small></b><span>top-5 recall, hybrid retrieval over 100K+ documents</span></div>
+    <div><b>47<small>h</small> &rarr; 18<small>h</small></b><span>training time with DDP and bf16; serving latency halved</span></div>
+    <div><b>40<small>%</small></b><span>faster release cycles with eval-gated MLOps</span></div>
+    <div><b>Days &rarr; hrs</b><span>client analysis workflows on the agent harness</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="experience"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">01</p>
+    <h2>Experience</h2>
+    <p>Close to three years of client delivery in healthcare, finance and telecom, from scoping to handover.</p>
+    <a class="more-link" href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Full resume (PDF)</a>
+  </header>
+  <div>
+    <div class="org rv"><div class="logo"><svg class="brand" viewBox="0 0 23 23" aria-hidden="true"><rect x="0" y="0" width="7" height="7" fill="#223E80"/><rect x="8" y="0" width="7" height="7" fill="#23B082"/><rect x="16" y="0" width="7" height="7" fill="#23B082"/><rect x="0" y="8" width="7" height="7" fill="#223E80"/><rect x="8" y="8" width="7" height="7" fill="transparent"/><rect x="16" y="8" width="7" height="7" fill="#23B082"/><rect x="0" y="16" width="7" height="7" fill="#223E80"/><rect x="8" y="16" width="7" height="7" fill="#223E80"/><rect x="16" y="16" width="7" height="7" fill="#223E80"/></svg></div><div><b>Quantiphi Analytics</b><span>Mumbai &middot; Feb 2024 &ndash; present</span></div></div>
+
+    <div class="role now rv">
+      <div class="rh"><h3>Machine Learning Engineer</h3><p class="when">Aug 2025 &ndash; present</p></div>
+      <ul class="pts">
+        <li>Develop and improve the agent harness Quantiphi runs as an internal product and deploys for clients: orchestration, routing, MCP tools and human checkpoints. Client analyses went <b>from days to hours</b>.</li>
+        <li>Led context and cost engineering so long agent runs stay within budget, with layered context and caching at several levels.</li>
+        <li>Gave agents governed access to multi-TB Snowflake data, with security and evals built into the runtime rather than prompts.</li>
+        <li>Built explainable clinical NLP for rare lung diseases at <b>95% recall</b>, and hybrid retrieval at <b>89% top-5</b>.</li>
+        <li>Cut training time <b>from 47 h to 18 h</b>, <b>halved</b> serving latency, and moved releases onto eval-gated pipelines (<b>40% faster</b>).</li>
+        <li>Lead client delivery across <b>healthcare, finance and telecom</b>, from requirements to deployment and handover.</li>
       </ul>
+      <ul class="tags"><li>LLMs &amp; agents</li><li>MCP</li><li>Snowflake</li><li>PyTorch</li><li>Vertex AI</li><li>MLflow</li></ul>
     </div>
 
-    <div class="role">
-      <h3>Platform Engineer, ML Infrastructure</h3>
-      <p class="when">February 2024 to August 2025</p>
-      <p class="intro">Ran the ML platform on GCP for a MedTech client.</p>
-      <ul class="work">
-        <li><b>Platform.</b> Migrated the client's MLOps workflows and sized GPU and TPU capacity against cost.</li>
-        <li><b>Delivery.</b> CI/CD on Cloud Build and GitHub Actions with Terraform, and FastAPI model services on Cloud Run behind Cloud Armor.</li>
+    <div class="role rv">
+      <div class="rh"><h3>Platform Engineer, ML Infrastructure</h3><p class="when">Feb 2024 &ndash; Aug 2025</p></div>
+      <ul class="pts">
+        <li>Ran the GCP ML platform for a MedTech client: migrated MLOps workflows and sized GPU / TPU capacity against cost.</li>
+        <li>Set up Terraform IaC and CI/CD on Cloud Build and GitHub Actions; served FastAPI models on Cloud Run behind Cloud Armor.</li>
       </ul>
+      <ul class="tags"><li>GCP</li><li>Terraform</li><li>Cloud Build</li><li>GitHub Actions</li><li>Cloud Run</li><li>FastAPI</li></ul>
     </div>
   </div>
 </div></section>
 
-<section class="sec" id="education"><div class="wrap row">
-  <div class="label">Education and certifications</div>
-  <div class="edu">
-    <div>
-      <h3>Sardar Patel Institute of Technology</h3>
-      <p class="where">Mumbai · 2020 to 2024</p>
-      <p>B.Tech in Electronics and Telecommunication, CGPA 8.2 out of 10. Two papers published at IEEE conferences during the degree, listed under <a href="research.html#publications">Research</a>.</p>
-    </div>
-    <ul>
-      <li>Professional Cloud Developer<span>Google Cloud</span></li>
-      <li>Associate Cloud Engineer<span>Google Cloud</span></li>
-      <li>SnowPro Core<span>Snowflake</span></li>
-      <li>Top 30 of 1,000 teams<span>Vultr Cloud Innovate Hackathon</span></li>
+<section class="sec" id="expertise"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">02</p>
+    <h2>Expertise</h2>
+    <p>Two areas I work in day to day: building models, and building the systems that run them at scale.</p>
+  </header>
+  <div class="rv">
+    <p class="subh">Machine learning &amp; LLMs</p>
+    <ul class="lines">
+      <li><b>Classical ML</b><span>XGBoost, LightGBM, random forests, regression, feature engineering</span></li>
+      <li><b>LLM fine-tuning</b><span>LoRA / PEFT, DPO, RLHF</span></li>
+      <li><b>Transformer models</b><span>Rare-class detection, token-level explainability</span></li>
+      <li><b>RAG pipelines</b><span>Hybrid dense + BM25 retrieval, chunking, evaluation</span></li>
+      <li><b>Training at scale</b><span>DDP, mixed precision, GPU / TPU clusters</span></li>
+      <li><b>Inference &amp; serving</b><span>FlashAttention, vLLM, dynamic batching</span></li>
+      <li><b>Model evaluation</b><span>Cross-validation, precision / recall, ROC-AUC, calibration, error analysis</span></li>
+      <li><b>MLOps &amp; CI/CD</b><span>Vertex AI, Kubeflow, MLflow, Kubernetes, Terraform</span></li>
+    </ul>
+    <p class="subh" id="harness">Agent harness engineering</p>
+    <ul class="lines">
+      <li><b>Architecture</b><span>Supervisor-worker orchestration, MCP, human checkpoints</span></li>
+      <li><b>Scaling</b><span>Long-running and concurrent agents, multi-tenant deployments, durable state</span></li>
+      <li><b>Context engineering</b><span>Layered compaction, on-demand tool output, memory</span></li>
+      <li><b>Caching &amp; cost</b><span>Prefix-stable layout, multi-level caches; cost cut only where eval scores hold</span></li>
+      <li><b>Model routing</b><span>By difficulty and cost, with fallback chains</span></li>
+      <li><b>Governed data</b><span>Semantic layers as tools, NL2SQL under RBAC</span></li>
+      <li><b>Evals</b><span>Task-level eval suites, regression gates, cost per successful task</span></li>
+      <li><b>Safety</b><span>Guardrails, PII masking, policy enforced in the runtime</span></li>
     </ul>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap row">
-  <div class="label">More</div>
-  <div class="more">
-    <a href="projects.html"><span>Projects</span><span>cache_it, a Triton inference engine, and ClearRead</span></a>
-    <a href="research.html"><span>Research</span><span>Adversarial training and explanations, the cost of agent tasks, publications</span></a>
-    <a href="writing.html"><span>Writing</span><span>Long-form posts on caching in agent harnesses</span></a>
+<section class="sec" id="projects"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">03</p>
+    <h2>A glimpse of recent projects</h2>
+    <p>Mostly open source, each built to answer a question work raised.</p>
+    <a class="more-link" href="projects.html">All projects &rarr;</a>
+  </header>
+  <div class="projs">
+    <a class="proj rv" href="projects.html#cache-it">
+      <div class="thumb"><img src="assets/cacheit-breaks.webp" alt="Diagram of the ten ways an agent harness loses its prompt cache" width="1400" height="817" loading="lazy" class="fit"></div>
+      <div><p class="k">Agent infrastructure &middot; Open source</p><h3>cache_it</h3><p>A benchmark and library that explain why a harness keeps losing its prompt cache, what each miss costs, and whether the fix made the agent worse.</p><ul class="tags"><li>Python</li><li>LLM caching</li><li>Benchmarks</li></ul></div>
+    </a>
+    <a class="proj rv" href="projects.html#triton">
+      <div class="thumb"><img src="assets/triton-vram.webp" alt="Peak VRAM by sequence length, PyTorch versus fused Triton kernels" width="751" height="490" loading="lazy" class="fit"></div>
+      <div><p class="k">GPU systems &middot; Open source</p><h3>Triton inference engine</h3><p>A LLaMA-style decoder built from my own fused kernels (RMSNorm, RoPE, FlashAttention, KV cache), using about 4&times; less memory at 4K tokens.</p><ul class="tags"><li>Triton</li><li>CUDA</li><li>PyTorch</li></ul></div>
+    </a>
+    <a class="proj rv" href="projects.html#clearread">
+      <div class="thumb"><img src="assets/clearread-home.webp" alt="ClearRead home screen" width="1400" height="809" loading="lazy"></div>
+      <div><p class="k">Real-time speech AI &middot; Hackathon</p><h3>ClearRead</h3><p>A reading tutor for children with dyslexia that listens in real time, detects hesitation, and adapts the next passage to the sounds they find hard.</p><ul class="tags"><li>Nova Sonic</li><li>Bedrock</li><li>FastAPI</li></ul></div>
+    </a>
   </div>
 </div></section>
 
+<section class="sec" id="education"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">04</p>
+    <h2>Education</h2>
+    <p>B.Tech in Electronics &amp; Telecommunication, with two IEEE publications.</p>
+  </header>
+  <div>
+    <div class="org rv"><div class="logo"><img src="assets/spit.webp" alt="" width="128" height="128" loading="lazy"></div><div><b>Sardar Patel Institute of Technology</b><span>Mumbai &middot; 2020 &ndash; 2024</span></div></div>
+    <div class="role rv">
+      <div class="rh"><h3>B.Tech, Electronics &amp; Telecommunication</h3><p class="when">CGPA 8.2 / 10</p></div>
+      <p class="subh" style="margin-top:18px">Coursework</p>
+      <ul class="tags" style="margin-top:10px"><li>Data Structures &amp; Algorithms</li><li>Python and Java</li><li>Cloud Computing</li><li>AI &amp; Machine Learning</li><li>Signals &amp; Systems</li><li>Digital Signal Processing</li><li>Computer Vision</li></ul>
+      <p class="subh" style="margin-top:28px">Publications</p>
+      <ul class="pts" style="margin-top:6px">
+        <li><a href="https://ieeexplore.ieee.org/abstract/document/10512131">CCTV attendance monitoring with face recognition</a> &middot; IEEE INOCON 2024</li>
+        <li><a href="https://ieeexplore.ieee.org/document/10895710">Blockchain-based electronic voting</a> &middot; IEEE PuneCon 2024</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="certifications"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">05</p>
+    <h2>Certifications &amp; awards</h2>
+  </header>
+  <div class="rv">
+    <ul class="creds">
+      <li><span class="mk"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></svg></span><div><b>Professional Cloud Developer</b><span>Google Cloud</span></div></li>
+      <li><span class="mk"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></svg></span><div><b>Associate Cloud Engineer</b><span>Google Cloud</span></div></li>
+      <li><span class="mk"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></svg></span><div><b>SnowPro Core</b><span>Snowflake</span></div></li>
+      <li><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span><div><b>Top 30 of 1,000 teams</b><span>Vultr Cloud Innovate Hackathon</span></div></li>
+      <li><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span><div><b>350+ problems solved</b><span>Data structures &amp; algorithms, LeetCode and GeeksforGeeks</span></div></li>
+      <li><span class="mk"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.74 14.973h-.05v-.064h.04c.022 0 .051.002.051.03 0 .028-.015.034-.04.034zm.101-.03c0-.06-.04-.079-.109-.079h-.099v.265h.057v-.111h.027l.061.111h.068l-.069-.116c.036-.003.064-.02.064-.07zm-.11.243c-.098 0-.176-.076-.176-.19 0-.113.078-.188.176-.188.095 0 .177.075.177.188 0 .114-.082.19-.177.19zm-.247-.19c0 .156.116.247.247.247.13 0 .247-.09.247-.247a.238.238 0 0 0-.247-.246.239.239 0 0 0-.247.246zM3.35 12.61c-.02.374-.025.72-.052 1.096.148.013.315.026.473.003l-.047-1.046-.009-.05c-.12.005-.234.01-.365-.003zm-.926-1.051c-.182.091-.45.23-.421.48.04.136.187.224.304.28.647.286 1.506.295 2.19.083.168-.065.395-.16.426-.366-.002-.171-.183-.279-.313-.344v-.008a.575.575 0 0 1 .144-.039v-.004c-.228-.041-.45-.101-.671-.16.043.097.073.2.109.301.067-.021.135-.038.207-.047.117.045.284.11.3.256.014.137-.136.204-.23.26-.501.181-1.065.2-1.588.06-.144-.045-.353-.103-.37-.287.102-.242.367-.292.588-.351-.114-.073-.23-.138-.34-.22-.119.007-.227.059-.335.106zm1.107-1.46l-.064.208-.326.932c.082.008.183 0 .263.008v.008l-.048 1.054.008.01c.104.01.234.016.34-.002V12.3l-.042-1.022.006-.035.286-.004a46.727 46.727 0 0 1-.414-1.14zm-.15-.469c.239-.163.453.065.639.195.717.578 1.393 1.238 1.909 1.984.065.096.094.246.036.355-.134.223-.314.426-.485.633v.011c-.426.454-.876.92-1.363 1.305-.237.144-.455.46-.761.264a11.007 11.007 0 0 1-1.927-1.82c-.096-.149-.246-.271-.312-.44-.093-.23.112-.394.229-.566.576-.71 1.291-1.407 2.034-1.92zm.6-.678l-.266-.376c-.032-.02-.073-.052-.108-.062-.079-.034-.163.007-.227.056l-.48.624c-.769.953-1.68 1.843-2.673 2.525-.079.061-.195.121-.22.222-.026.091.022.166.078.223a13.061 13.061 0 0 1 2.234 1.94c.12.127.217.252.335.37.198.265.43.53.613.813.057.06.066.158.156.187.07.024.156.04.223 0l.066-.067a13.269 13.269 0 0 1 3.034-3.06c.117-.103.34-.142.343-.336a.308.308 0 0 0-.137-.226l-.02-.003c-.6-.408-1.159-.87-1.686-1.394l-.582-.609a16.595 16.595 0 0 1-.684-.827zm.039.672c.206.157.42.336.61.518l.034.02a10.122 10.122 0 0 1 1.405 1.592c.065.1.122.212.086.343-.133.332-.403.597-.639.887-.51.55-1.05 1.081-1.652 1.506-.122.086-.287.166-.433.097-.444-.232-.818-.613-1.207-.96-.45-.417-.902-.904-1.244-1.413a.417.417 0 0 1-.064-.253c.044-.176.165-.32.279-.469.403-.514.897-1.002 1.397-1.447.011-.012.032-.036.05-.047.215-.186.428-.35.652-.511.234-.182.529-.031.726.137zm15.942-.197H24v1.028h-2.569v1.094h2.364v1.028H21.43V13.7H24v1.028h-4.038zm-4.859 0h4.037v1.028h-2.57v1.094h2.363v1.028H16.57V13.7h2.569v1.028h-4.037zm-4.86 0h4.037v1.028h-2.57v1.094h2.365v1.028H11.71V13.7h2.57v1.028h-4.038zm-2.24 0h1.469v5.301H8.004Z"/></svg></span><div><b>2 IEEE publications</b><span>INOCON 2024 &middot; PuneCon 2024</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec" id="toolbox"><div class="wrap two">
+  <header class="side rv">
+    <p class="idx">06</p>
+    <h2>Toolbox</h2>
+  </header>
+  <ul class="kit rv">
+    <li><h3>ML &amp; deep learning</h3><ul class="tags"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>Hugging Face</li><li>Transformers</li><li>LoRA / PEFT</li><li>DPO / RLHF</li></ul></li>
+    <li><h3>LLMs &amp; agents</h3><ul class="tags"><li>Harness design</li><li>Multi-agent</li><li>MCP</li><li>Model routing</li><li>Context engineering</li><li>Prompt caching</li><li>Hybrid RAG</li><li>LangGraph</li><li>LangChain</li></ul></li>
+    <li><h3>Training &amp; serving</h3><ul class="tags"><li>Distributed training</li><li>FlashAttention</li><li>vLLM</li><li>Triton</li><li>GPU / TPU clusters</li></ul></li>
+    <li><h3>MLOps &amp; cloud</h3><ul class="tags"><li>Vertex AI</li><li>Kubeflow</li><li>MLflow</li><li>Cloud Run</li><li>AWS Bedrock</li><li>Snowflake</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li></ul></li>
+    <li><h3>Evaluation &amp; safety</h3><ul class="tags"><li>Eval harnesses</li><li>Guardrails</li><li>Failure-mode analysis</li><li>Access control</li><li>Drift monitoring</li></ul></li>
+    <li><h3>Languages &amp; backend</h3><ul class="tags"><li>Python</li><li>SQL</li><li>NoSQL</li><li>Java</li><li>Redis</li><li>FastAPI</li><li>REST</li><li>Microservices</li></ul></li>
+  </ul>
+</div></section>
+
+</main>
 <footer class="foot" id="contact"><div class="wrap">
   <h2>Get in touch</h2>
-  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com</a>
+  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com <span aria-hidden="true">&rarr;</span></a>
   <div class="links">
-    <a href="https://github.com/darshanlahamage">GitHub</a>
-    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/">LinkedIn</a>
-    <a href="https://medium.com/@lahamagedarshan61">Medium</a>
+    <a href="https://github.com/darshanlahamage"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M11.5 17v-6.5M11.5 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>LinkedIn</a>
+    <a href="https://medium.com/@lahamagedarshan61"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg>Medium</a>
+    <a href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume (PDF)</a>
   </div>
-  <p class="cr">Darshan Lahamage · Mumbai</p>
+  <p class="cr"><span>Darshan Lahamage &middot; Mumbai, India</span></p>
 </div></footer>
+<script>
+{
+const io='IntersectionObserver' in window&&new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+for(const el of document.querySelectorAll('.rv'))io?io.observe(el):el.classList.add('in');
+}
+</script>
 </body>
 </html>

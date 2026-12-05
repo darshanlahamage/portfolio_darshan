@@ -4,75 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing · Darshan Lahamage</title>
-<meta name="description" content="Long-form technical posts by Darshan Lahamage on prompt caching in agent harnesses.">
+<meta name="description" content="Long-form technical writing by Darshan Lahamage on prompt caching and cost in agent harnesses.">
+<meta property="og:title" content="Writing · Darshan Lahamage">
+<meta property="og:description" content="Long-form technical writing by Darshan Lahamage on prompt caching and cost in agent harnesses.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111312'/%3E%3Ccircle cx='23' cy='9' r='3.2' fill='%23F0592F'/%3E%3Ctext x='6' y='24' font-family='Arial' font-weight='700' font-size='17' fill='%23F6F5F1'%3Edl%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="me" href="index.html">Darshan Lahamage</a>
-  <nav aria-label="Pages"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="writing.html" aria-current=page>Writing</a></nav>
+  <a class="me" href="index.html"><span class="mark" aria-hidden="true">dl</span>Darshan Lahamage</a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a class="jump" href="index.html#experience">Experience</a><a class="jump" href="index.html#education">Education</a><a href="projects.html">Projects</a><a href="research.html">Research</a><a href="writing.html" aria-current=page>Writing</a></nav>
+  <a class="cv" href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a>
 </div></header>
+<main id="main">
 <style>
-.post{padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--rule)}
-.post:last-child{border-bottom:1px solid var(--rule)}
-.post .k{font-family:"Instrument Sans",sans-serif;font-size:15px;color:var(--mute);margin:0 0 10px}
-.post h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px;max-width:24ch}
+.post{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--rule);align-items:center}
+.post .frame{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.post:hover .frame{transform:translateY(-3px)}
+.post .k{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 12px}
+.post .k b{color:var(--acc);font-weight:500}
+.post h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px;line-height:1.12}
 .post h2 a{text-decoration:none}
-.post h2 a:hover{color:var(--acc)}
-.post .d{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:60ch}
-.acts{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:600}
-.acts a{color:var(--acc);text-decoration:none}
+.post h2 a:hover{color:var(--acc-ink)}
+.post .d{font-size:17px;color:var(--ink2);max-width:58ch}
+.acts{display:flex;gap:6px 24px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:13.5px}
+.acts a{color:var(--acc-ink);text-decoration:none}
 .acts a:hover{text-decoration:underline}
 .tog{background:none;border:0;padding:8px 0;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
 .tog::after{content:" +";color:var(--acc)}
 .tog[aria-expanded=true]::after{content:" \2212"}
-.peek{display:none;margin-top:10px;max-width:62ch}
+.peek{display:none;margin-top:8px;max-width:62ch}
 .peek.open{display:block}
-.peek ul{margin:0;padding-left:20px;font-size:17px}
+.peek ul{margin:0;padding-left:20px;font-size:15.5px;color:var(--ink2)}
 .peek li{margin-bottom:8px}
 .peek li::marker{color:var(--acc)}
+@media(max-width:860px){.post{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <section class="ptitle"><div class="wrap">
   <h1>Writing</h1>
-  <p>Long-form posts on the engineering behind agent systems, published on Medium.</p>
+  <p class="tagline serif">Notes from <span class="acc">the harness</span>.</p>
+  <p class="lede">Long-form posts on the engineering underneath agent systems, published on Medium.</p>
 </div></section>
 
 <section><div class="wrap">
-  <article class="post">
-    <p class="k">Part 1 · Agent infrastructure</p>
-    <h2><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Cache system for agent harnesses: where it breaks and how to design for it</a></h2>
-    <p class="d">How the provider's prompt cache is built and hit inside an agent loop, the ten ways a harness loses it, and how to lay out requests so it stays warm.</p>
-    <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p1">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Read on Medium →</a></div>
-    <div class="peek" id="p1"><ul>
-      <li>Why one agent turn becomes several model requests, each re-sending everything before it</li>
-      <li>Where cache breakpoints go, and how the provider finds an earlier cache entry</li>
-      <li>The ten sources of cache misses, from a timestamp in the system prompt to routing and cache lifetime</li>
-      <li>How to order tools, system prompt, history and the new turn so the cache keeps hitting</li>
-      <li>Subagents, compaction and uploaded files, and how each affects the cache</li>
-      <li>How to measure caching: a cause for every miss, and cost judged together with quality</li>
-    </ul></div>
+  <article class="post rv">
+    <a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>part 1</span></div><img class="fit" src="assets/cacheit-breaks.webp" alt="" width="1400" height="817" loading="lazy"></div></a>
+    <div>
+      <p class="k"><b>Part 1</b> &middot; Agent infrastructure</p>
+      <h2><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Cache system for agent harnesses: where it breaks and how to design for it</a></h2>
+      <p class="d">How a provider&rsquo;s prompt cache gets written and read inside an agent loop, the ten ways a harness loses it, and how to lay out requests so it stays warm.</p>
+      <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p1">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Read on Medium &rarr;</a></div>
+      <div class="peek" id="p1"><ul>
+        <li>Why one agent turn becomes several model requests, each re-sending everything before it</li>
+        <li>Where cache breakpoints go, and how the provider finds an earlier entry</li>
+        <li>The ten sources of misses, from a timestamp in the system prompt to routing and TTLs</li>
+        <li>How to order tools, system prompt, history and the new turn so the cache keeps hitting</li>
+        <li>Subagents, compaction and uploaded files, and what each does to the cache</li>
+        <li>How to measure it: a cause for every miss, and cost judged together with quality</li>
+      </ul></div>
+    </div>
   </article>
 
-  <article class="post">
-    <p class="k">Part 2 · Open source</p>
-    <h2><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">cache_it: open-source tools to measure and fix prompt caching in agent harnesses</a></h2>
-    <p class="d">Why I built a benchmark and a small library for agent caching, how each part works, and when to reach for it.</p>
-    <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p2">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">Read on Medium →</a></div>
-    <div class="peek" id="p2"><ul>
-      <li>How cachebench runs your harness and scores cost and quality together</li>
-      <li>How every cache miss gets a cause and a cost</li>
-      <li>The parts of stableprefix and the problem each one solves</li>
-      <li>When to use it: before shipping a change, when the bill jumps, when designing a feature, when tuning for your traffic</li>
-    </ul></div>
+  <article class="post rv">
+    <a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>part 2</span></div><img class="fit" src="assets/cacheit-scorecards.webp" alt="" width="1400" height="525" loading="lazy"></div></a>
+    <div>
+      <p class="k"><b>Part 2</b> &middot; Open source</p>
+      <h2><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">cache_it: open-source tools to measure and fix prompt caching in agent harnesses</a></h2>
+      <p class="d">Why I built a benchmark and a small library for agent caching, how each part works, and when to reach for them.</p>
+      <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p2">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">Read on Medium &rarr;</a></div>
+      <div class="peek" id="p2"><ul>
+        <li>How cachebench runs your harness and scores cost and quality together</li>
+        <li>How every cache miss gets a cause and a price</li>
+        <li>The parts of stableprefix and the problem each one solves</li>
+        <li>When to use it: before shipping a change, when the bill jumps, while designing a feature</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="post rv">
+    <a href="research.html#agent-cost" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>draft</span></div><div class="pad"><svg class="ill" viewBox="0 0 580 300" role="img" aria-label="Bar chart: context re-sent grows with every agent step" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="192" width="36" height="30" rx="3" class="f-ink" fill-opacity=".18"/><rect x="50" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="68" y="262" text-anchor="middle" class="t-mono t-mute">1</text><rect x="106" y="166" width="36" height="50" rx="3" class="f-ink" fill-opacity=".18"/><rect x="106" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="124" y="262" text-anchor="middle" class="t-mono t-mute">2</text><rect x="162" y="140" width="36" height="70" rx="3" class="f-ink" fill-opacity=".18"/><rect x="162" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="180" y="262" text-anchor="middle" class="t-mono t-mute">3</text><rect x="218" y="132" width="36" height="90" rx="3" class="f-ink" fill-opacity=".18"/><rect x="218" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="236" y="262" text-anchor="middle" class="t-mono t-mute">4</text><rect x="274" y="106" width="36" height="110" rx="3" class="f-ink" fill-opacity=".18"/><rect x="274" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="292" y="262" text-anchor="middle" class="t-mono t-mute">5</text><rect x="330" y="80" width="36" height="130" rx="3" class="f-ink" fill-opacity=".18"/><rect x="330" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="348" y="262" text-anchor="middle" class="t-mono t-mute">6</text><rect x="386" y="72" width="36" height="150" rx="3" class="f-ink" fill-opacity=".18"/><rect x="386" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="404" y="262" text-anchor="middle" class="t-mono t-mute">7</text><rect x="442" y="46" width="36" height="170" rx="3" class="f-ink" fill-opacity=".18"/><rect x="442" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="460" y="262" text-anchor="middle" class="t-mono t-mute">8</text><rect x="498" y="20" width="36" height="190" rx="3" class="f-ink" fill-opacity=".18"/><rect x="498" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="516" y="262" text-anchor="middle" class="t-mono t-mute">9</text><line x1="40" y1="240" x2="554" y2="240" class="s-rule" stroke-width="1.5"/><text x="50" y="286" class="t-mono t-mute">agent step &rarr;</text><rect x="50" y="14" width="12" height="12" rx="2" class="f-ink" fill-opacity=".18"/><text x="70" y="25" class="t-mono t-mute">context re-sent (cacheable)</text><rect x="300" y="14" width="12" height="12" rx="2" class="f-acc"/><text x="320" y="25" class="t-mono t-mute">new tokens</text></svg></div></div></a>
+    <div>
+      <p class="k"><b>Coming next</b> &middot; Essay</p>
+      <h2><a href="research.html#agent-cost">What does a successful agent task really cost?</a></h2>
+      <p class="d">Why cutting tokens often doesn&rsquo;t cut the bill, the difference between trimming and compacting, and why cost per successful task is the only number worth tracking.</p>
+      <div class="acts"><a href="research.html#agent-cost">Preview the argument &rarr;</a></div>
+    </div>
   </article>
 </div></section>
 
 <script>
-{
 for(const b of document.querySelectorAll('.tog')){
   b.addEventListener('click',()=>{
     const p=document.getElementById(b.getAttribute('aria-controls'));
@@ -81,18 +107,25 @@ for(const b of document.querySelectorAll('.tog')){
     p.classList.toggle('open',open);
   });
 }
-}
 </script>
 
+</main>
 <footer class="foot" id="contact"><div class="wrap">
   <h2>Get in touch</h2>
-  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com</a>
+  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com <span aria-hidden="true">&rarr;</span></a>
   <div class="links">
-    <a href="https://github.com/darshanlahamage">GitHub</a>
-    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/">LinkedIn</a>
-    <a href="https://medium.com/@lahamagedarshan61">Medium</a>
+    <a href="https://github.com/darshanlahamage"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M11.5 17v-6.5M11.5 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>LinkedIn</a>
+    <a href="https://medium.com/@lahamagedarshan61"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg>Medium</a>
+    <a href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume (PDF)</a>
   </div>
-  <p class="cr">Darshan Lahamage · Mumbai</p>
+  <p class="cr"><span>Darshan Lahamage &middot; Mumbai, India</span></p>
 </div></footer>
+<script>
+{
+const io='IntersectionObserver' in window&&new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+for(const el of document.querySelectorAll('.rv'))io?io.observe(el):el.classList.add('in');
+}
+</script>
 </body>
 </html>

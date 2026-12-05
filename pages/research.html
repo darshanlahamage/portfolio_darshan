@@ -1,61 +1,88 @@
-<!-- research.html | Research · Darshan Lahamage | Research by Darshan Lahamage: the spectral tradeoff in latent adversarial training, the cost of agent tasks, and IEEE publications. -->
+<!-- research.html | Research · Darshan Lahamage | Research by Darshan Lahamage: reward hacking in coding agents (Assay), the spectral tradeoff in latent adversarial training, the real cost of agent tasks, and IEEE publications. -->
 <style>
-.q{font-size:clamp(22px,2.2vw,27px);line-height:1.4;font-style:italic;margin:0 0 26px;max-width:34em}
-.find{list-style:none;margin:24px 0 0;padding:0;counter-reset:f}
-.find li{counter-increment:f;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule);font-size:17px}
-.find li::before{content:counter(f);font-family:"Instrument Sans",sans-serif;font-weight:600;color:var(--acc);font-size:17px}
-.find b{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:-.01em}
-.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 0;border-top:1px solid var(--rule)}
+.q{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.5vw,32px);line-height:1.3;margin:0 0 22px;max-width:30em;color:var(--ink);padding-left:18px;border-left:2px solid var(--acc)}
+.find{list-style:none;margin:22px 0 0;padding:0;counter-reset:f}
+.find li{counter-increment:f;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
+.find li::before{content:"0" counter(f);font-family:var(--mono);font-size:12.5px;color:var(--acc);padding-top:3px}
+.find b{color:var(--ink);font-weight:600}
+.pubs{display:grid;gap:12px}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:22px 24px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
 .pub h3{margin:0}
-.pub .v{font-family:"Instrument Sans",sans-serif;font-size:15px;color:var(--mute);margin:4px 0 0}
-.pub a{font-family:"Instrument Sans",sans-serif;font-size:15px;font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}
+.pub .v{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.pub a{font-family:var(--mono);font-size:13px;color:var(--acc-ink);text-decoration:none;white-space:nowrap}
 .pub a:hover{text-decoration:underline}
 @media(max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}}
+.pointer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 clamp(8px,2vw,16px);padding:20px 24px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);text-decoration:none;color:inherit;transition:border-color .2s}
+.pointer:hover{border-color:var(--ink);color:inherit}
+.pointer b{display:block;font-size:17px;letter-spacing:-.01em}
+.pointer span span{display:block;color:var(--mute);font-size:15px}
+.pi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink)}
+.pi .ic,.pi .brand{width:20px;height:20px}
+.pointer .go{font-size:20px;color:var(--acc)}
+.pub{grid-template-columns:auto minmax(0,1fr) auto!important}
+@media(max-width:600px){.pub{grid-template-columns:auto minmax(0,1fr)!important}.pub > a{grid-column:2}}
 </style>
 
 <section class="ptitle"><div class="wrap">
   <h1>Research</h1>
-  <p>Two open questions I work on, and the papers I have published.</p>
+  <p class="tagline serif">Open <span class="acc">questions</span>.</p>
+  <p class="lede">What I study outside client work: what robustness does to a model&rsquo;s explanations, whether agents can be trusted to report their own results, and what an agent task really costs.</p>
 </div></section>
 
 <section><div class="wrap">
+
+  <a class="pointer rv" id="assay" href="projects.html#assay">
+    <span class="pi"><!--i:shield--></span>
+    <span><b>Assay: when coding agents cheat</b><span>Active research on reward hacking, breaches and false reports by coding agents. Write-up on the Projects page.</span></span>
+    <span class="go" aria-hidden="true">&rarr;</span>
+  </a>
+
   <article class="entry" id="spectral">
-    <div class="meta">Core ML<br>In progress, paper in preparation</div>
-    <div>
+    <div class="rv">
+      <p class="k">Core ML &middot; Paper in preparation</p>
       <h2>The spectral tradeoff in latent adversarial training</h2>
       <p class="q">If two perturbations make a model equally robust, do they leave its explanations equally intact?</p>
-      <p>Adversarial training perturbs a network's hidden features during training so that it learns to resist them. Saliency maps are known to be fragile under such perturbations, yet most work only controls how large a perturbation is. I control its shape, by working in the frequency domain of an intermediate feature map.</p>
-      <p>For the study I built SALA, a perturbation that locks the phase of the feature map and changes only its high-frequency amplitude, and compared it against standard gradient attacks in latent space, a style-shift baseline, a hybrid and a set of ablations, on ResNet-18 trained from scratch on CIFAR-100.</p>
+      <p>Latent adversarial training perturbs a network&rsquo;s hidden features so it learns to resist them. Saliency maps are known to be fragile under such training, yet most work only controls a perturbation&rsquo;s <i>size</i>. I control its <i>shape</i>, in the frequency domain of an intermediate feature map. I built SALA, a perturbation that locks phase and changes only high-frequency amplitude, and compared it with gradient attacks in latent space, a style-shift baseline, a hybrid and ablations, on ResNet-18 trained from scratch on CIFAR-100.</p>
       <ol class="find">
-        <li><span><b>The tradeoff is real.</b> Gradient attacks win on accuracy, corruption robustness and transfer; the spectrally constrained method keeps explanations far more stable. The two move in opposite directions.</span></li>
-        <li><span><b>It lives in low frequencies and phase.</b> About three quarters of a standard gradient attack's energy sits in low-frequency amplitude, the part SALA leaves alone.</span></li>
-        <li><span><b>It is structural, not an artefact.</b> Projecting the gradient attack itself into SALA's allowed subspace removes most of its strength, by an amount that matches its own high-frequency share.</span></li>
-        <li><span><b>Both constraints matter, unequally.</b> The frequency mask does more for stable explanations than the phase lock, and the phase lock changes explanations without changing accuracy.</span></li>
+        <li><span><b>The tradeoff is real.</b> Gradient attacks win on accuracy, corruption robustness and transfer. The spectrally constrained method keeps explanations far more stable.</span></li>
+        <li><span><b>It lives in low frequencies and phase.</b> About three quarters of a gradient attack&rsquo;s energy sits in low-frequency amplitude, which SALA leaves alone.</span></li>
+        <li><span><b>It&rsquo;s structural.</b> Projecting the gradient attack into SALA&rsquo;s subspace removes most of its strength, roughly in line with its own high-frequency share.</span></li>
+        <li><span><b>Both constraints matter, unequally.</b> The frequency mask does more for stable explanations than the phase lock does.</span></li>
       </ol>
+      <ul class="tags"><li>PyTorch</li><li>Adversarial training</li><li>XAI</li><li>Fourier analysis</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/Adaptive-Adversarial-Augmentation">Notebooks &rarr;</a></p>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>sala / feature-map spectrum</span></div><div class="pad"><!--svg:spectrum--></div></div>
+      <figcaption>SALA perturbs only the high-frequency amplitude; phase and the low band stay fixed</figcaption>
+    </figure>
   </article>
 
-  <article class="entry" id="agent-cost">
-    <div class="meta">Agentic systems<br>Essay in progress</div>
-    <div>
+  <article class="entry flip" id="agent-cost">
+    <div class="rv">
+      <p class="k">Agentic systems &middot; Essay in progress</p>
       <h2>What does a successful agent task really cost?</h2>
-      <p class="lead">Most of an agent's cost is not the answer it writes. It is the context sent again on every step, multiplied by the number of steps.</p>
-      <p>Teams cut tokens and expect the bill to follow, and often it does not. This essay comes from engineering context and cost for production harnesses where accuracy is not negotiable.</p>
+      <p class="lead">Most of an agent&rsquo;s bill isn&rsquo;t the answer it writes. It&rsquo;s the context re-sent at every step, multiplied by the number of steps.</p>
+      <p>Teams cut tokens and expect the bill to follow, and often it doesn&rsquo;t. This essay draws on context and cost engineering for production harnesses where accuracy is non-negotiable.</p>
       <ul class="facts">
-        <li><b>Fewer tokens is not lower cost</b>Compressing tool output can break the prompt cache or send the agent back to re-read files.</li>
-        <li><b>Trimming is not compacting</b>Clearing old tool output is nearly lossless; summarising rewrites the agent's working memory.</li>
-        <li><b>Protect what must not change</b>IDs, constraints and user corrections belong in state that no summary can rewrite.</li>
-        <li><b>Measure the task</b>The unit that matters is cost per successful task, over repeated runs.</li>
+        <li><b>Fewer tokens &ne; lower cost</b>Compressing tool output can break the prompt cache or make the agent re-read files.</li>
+        <li><b>Trimming &ne; compacting</b>Clearing old tool output is nearly lossless. Summarising rewrites the agent&rsquo;s working memory.</li>
+        <li><b>Pin what must not change</b>IDs, constraints and user corrections belong in state that no summary can rewrite.</li>
+        <li><b>Measure the task</b>The number that matters is cost per <i>successful</i> task over repeated runs.</li>
       </ul>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>cost per step</span></div><div class="pad"><!--svg:context-cost--></div></div>
+      <figcaption>Each step re-sends the whole prefix, so caching it is what keeps long runs affordable</figcaption>
+    </figure>
   </article>
 
-  <article class="entry" id="publications">
-    <div class="meta">Publications<br>Undergraduate work</div>
-    <div>
-      <h2>Papers</h2>
-      <div class="pub" style="margin-top:18px"><div><h3>CCTV Integrated Attendance Monitoring System Using Face Recognition</h3><p class="v">IEEE INOCON 2024, International Conference for Innovation in Technology</p></div><a href="https://ieeexplore.ieee.org/abstract/document/10512131">IEEE Xplore</a></div>
-      <div class="pub"><div><h3>Blockchain-based electronic voting</h3><p class="v">IEEE PuneCon 2024</p></div><a href="https://ieeexplore.ieee.org/document/10895710">IEEE Xplore</a></div>
-    </div>
-  </article>
+</div></section>
+
+<section class="sec" id="publications"><div class="wrap">
+  <div class="sh rv"><h2>Publications</h2></div>
+  <div class="pubs rv">
+    <div class="pub"><span class="pi"><!--b:ieee--></span><div><h3>CCTV Integrated Attendance Monitoring System Using Face Recognition</h3><p class="v">IEEE INOCON 2024 &middot; International Conference for Innovation in Technology</p></div><a href="https://ieeexplore.ieee.org/abstract/document/10512131">IEEE Xplore &rarr;</a></div>
+    <div class="pub"><span class="pi"><!--b:ieee--></span><div><h3>Blockchain-based Electronic Voting</h3><p class="v">IEEE PuneCon 2024</p></div><a href="https://ieeexplore.ieee.org/document/10895710">IEEE Xplore &rarr;</a></div>
+  </div>
 </div></section>

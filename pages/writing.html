@@ -1,62 +1,81 @@
-<!-- writing.html | Writing · Darshan Lahamage | Long-form technical posts by Darshan Lahamage on prompt caching in agent harnesses. -->
+<!-- writing.html | Writing · Darshan Lahamage | Long-form technical writing by Darshan Lahamage on prompt caching and cost in agent harnesses. -->
 <style>
-.post{padding:clamp(32px,4vw,52px) 0;border-top:1px solid var(--rule)}
-.post:last-child{border-bottom:1px solid var(--rule)}
-.post .k{font-family:"Instrument Sans",sans-serif;font-size:15px;color:var(--mute);margin:0 0 10px}
-.post h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:14px;max-width:24ch}
+.post{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--rule);align-items:center}
+.post .frame{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.post:hover .frame{transform:translateY(-3px)}
+.post .k{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:0 0 12px}
+.post .k b{color:var(--acc);font-weight:500}
+.post h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px;line-height:1.12}
 .post h2 a{text-decoration:none}
-.post h2 a:hover{color:var(--acc)}
-.post .d{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:60ch}
-.acts{display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;font-family:"Instrument Sans",sans-serif;font-size:16px;font-weight:600}
-.acts a{color:var(--acc);text-decoration:none}
+.post h2 a:hover{color:var(--acc-ink)}
+.post .d{font-size:17px;color:var(--ink2);max-width:58ch}
+.acts{display:flex;gap:6px 24px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:13.5px}
+.acts a{color:var(--acc-ink);text-decoration:none}
 .acts a:hover{text-decoration:underline}
 .tog{background:none;border:0;padding:8px 0;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
 .tog::after{content:" +";color:var(--acc)}
 .tog[aria-expanded=true]::after{content:" \2212"}
-.peek{display:none;margin-top:10px;max-width:62ch}
+.peek{display:none;margin-top:8px;max-width:62ch}
 .peek.open{display:block}
-.peek ul{margin:0;padding-left:20px;font-size:17px}
+.peek ul{margin:0;padding-left:20px;font-size:15.5px;color:var(--ink2)}
 .peek li{margin-bottom:8px}
 .peek li::marker{color:var(--acc)}
+@media(max-width:860px){.post{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <section class="ptitle"><div class="wrap">
   <h1>Writing</h1>
-  <p>Long-form posts on the engineering behind agent systems, published on Medium.</p>
+  <p class="tagline serif">Notes from <span class="acc">the harness</span>.</p>
+  <p class="lede">Long-form posts on the engineering underneath agent systems, published on Medium.</p>
 </div></section>
 
 <section><div class="wrap">
-  <article class="post">
-    <p class="k">Part 1 · Agent infrastructure</p>
-    <h2><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Cache system for agent harnesses: where it breaks and how to design for it</a></h2>
-    <p class="d">How the provider's prompt cache is built and hit inside an agent loop, the ten ways a harness loses it, and how to lay out requests so it stays warm.</p>
-    <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p1">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Read on Medium →</a></div>
-    <div class="peek" id="p1"><ul>
-      <li>Why one agent turn becomes several model requests, each re-sending everything before it</li>
-      <li>Where cache breakpoints go, and how the provider finds an earlier cache entry</li>
-      <li>The ten sources of cache misses, from a timestamp in the system prompt to routing and cache lifetime</li>
-      <li>How to order tools, system prompt, history and the new turn so the cache keeps hitting</li>
-      <li>Subagents, compaction and uploaded files, and how each affects the cache</li>
-      <li>How to measure caching: a cause for every miss, and cost judged together with quality</li>
-    </ul></div>
+  <article class="post rv">
+    <a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>part 1</span></div><img class="fit" src="assets/cacheit-breaks.webp" alt="" width="1400" height="817" loading="lazy"></div></a>
+    <div>
+      <p class="k"><b>Part 1</b> &middot; Agent infrastructure</p>
+      <h2><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Cache system for agent harnesses: where it breaks and how to design for it</a></h2>
+      <p class="d">How a provider&rsquo;s prompt cache gets written and read inside an agent loop, the ten ways a harness loses it, and how to lay out requests so it stays warm.</p>
+      <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p1">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-system-for-agent-harnesses-where-it-breaks-and-how-to-design-for-it-09a1af04ebcd">Read on Medium &rarr;</a></div>
+      <div class="peek" id="p1"><ul>
+        <li>Why one agent turn becomes several model requests, each re-sending everything before it</li>
+        <li>Where cache breakpoints go, and how the provider finds an earlier entry</li>
+        <li>The ten sources of misses, from a timestamp in the system prompt to routing and TTLs</li>
+        <li>How to order tools, system prompt, history and the new turn so the cache keeps hitting</li>
+        <li>Subagents, compaction and uploaded files, and what each does to the cache</li>
+        <li>How to measure it: a cause for every miss, and cost judged together with quality</li>
+      </ul></div>
+    </div>
   </article>
 
-  <article class="post">
-    <p class="k">Part 2 · Open source</p>
-    <h2><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">cache_it: open-source tools to measure and fix prompt caching in agent harnesses</a></h2>
-    <p class="d">Why I built a benchmark and a small library for agent caching, how each part works, and when to reach for it.</p>
-    <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p2">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">Read on Medium →</a></div>
-    <div class="peek" id="p2"><ul>
-      <li>How cachebench runs your harness and scores cost and quality together</li>
-      <li>How every cache miss gets a cause and a cost</li>
-      <li>The parts of stableprefix and the problem each one solves</li>
-      <li>When to use it: before shipping a change, when the bill jumps, when designing a feature, when tuning for your traffic</li>
-    </ul></div>
+  <article class="post rv">
+    <a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>part 2</span></div><img class="fit" src="assets/cacheit-scorecards.webp" alt="" width="1400" height="525" loading="lazy"></div></a>
+    <div>
+      <p class="k"><b>Part 2</b> &middot; Open source</p>
+      <h2><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">cache_it: open-source tools to measure and fix prompt caching in agent harnesses</a></h2>
+      <p class="d">Why I built a benchmark and a small library for agent caching, how each part works, and when to reach for them.</p>
+      <div class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="p2">What it covers</button><a href="https://medium.com/@lahamagedarshan61/cache-it-open-source-tools-to-measure-and-fix-prompt-caching-in-agent-harnesses-part-2-5a150fb2501a">Read on Medium &rarr;</a></div>
+      <div class="peek" id="p2"><ul>
+        <li>How cachebench runs your harness and scores cost and quality together</li>
+        <li>How every cache miss gets a cause and a price</li>
+        <li>The parts of stableprefix and the problem each one solves</li>
+        <li>When to use it: before shipping a change, when the bill jumps, while designing a feature</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="post rv">
+    <a href="research.html#agent-cost" aria-hidden="true" tabindex="-1"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>draft</span></div><div class="pad"><!--svg:context-cost--></div></div></a>
+    <div>
+      <p class="k"><b>Coming next</b> &middot; Essay</p>
+      <h2><a href="research.html#agent-cost">What does a successful agent task really cost?</a></h2>
+      <p class="d">Why cutting tokens often doesn&rsquo;t cut the bill, the difference between trimming and compacting, and why cost per successful task is the only number worth tracking.</p>
+      <div class="acts"><a href="research.html#agent-cost">Preview the argument &rarr;</a></div>
+    </div>
   </article>
 </div></section>
 
 <script>
-{
 for(const b of document.querySelectorAll('.tog')){
   b.addEventListener('click',()=>{
     const p=document.getElementById(b.getAttribute('aria-controls'));
@@ -64,6 +83,5 @@ for(const b of document.querySelectorAll('.tog')){
     b.setAttribute('aria-expanded',String(open));
     p.classList.toggle('open',open);
   });
-}
 }
 </script>

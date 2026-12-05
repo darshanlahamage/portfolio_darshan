@@ -4,87 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research · Darshan Lahamage</title>
-<meta name="description" content="Research by Darshan Lahamage: the spectral tradeoff in latent adversarial training, the cost of agent tasks, and IEEE publications.">
+<meta name="description" content="Research by Darshan Lahamage: reward hacking in coding agents (Assay), the spectral tradeoff in latent adversarial training, the real cost of agent tasks, and IEEE publications.">
+<meta property="og:title" content="Research · Darshan Lahamage">
+<meta property="og:description" content="Research by Darshan Lahamage: reward hacking in coding agents (Assay), the spectral tradeoff in latent adversarial training, the real cost of agent tasks, and IEEE publications.">
+<meta name="theme-color" content="#F6F5F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111312'/%3E%3Ccircle cx='23' cy='9' r='3.2' fill='%23F0592F'/%3E%3Ctext x='6' y='24' font-family='Arial' font-weight='700' font-size='17' fill='%23F6F5F1'%3Edl%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="me" href="index.html">Darshan Lahamage</a>
-  <nav aria-label="Pages"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="research.html" aria-current=page>Research</a><a href="writing.html">Writing</a></nav>
+  <a class="me" href="index.html"><span class="mark" aria-hidden="true">dl</span>Darshan Lahamage</a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a class="jump" href="index.html#experience">Experience</a><a class="jump" href="index.html#education">Education</a><a href="projects.html">Projects</a><a href="research.html" aria-current=page>Research</a><a href="writing.html">Writing</a></nav>
+  <a class="cv" href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a>
 </div></header>
+<main id="main">
 <style>
-.q{font-size:clamp(22px,2.2vw,27px);line-height:1.4;font-style:italic;margin:0 0 26px;max-width:34em}
-.find{list-style:none;margin:24px 0 0;padding:0;counter-reset:f}
-.find li{counter-increment:f;display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule);font-size:17px}
-.find li::before{content:counter(f);font-family:"Instrument Sans",sans-serif;font-weight:600;color:var(--acc);font-size:17px}
-.find b{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:-.01em}
-.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:20px 0;border-top:1px solid var(--rule)}
+.q{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.5vw,32px);line-height:1.3;margin:0 0 22px;max-width:30em;color:var(--ink);padding-left:18px;border-left:2px solid var(--acc)}
+.find{list-style:none;margin:22px 0 0;padding:0;counter-reset:f}
+.find li{counter-increment:f;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
+.find li::before{content:"0" counter(f);font-family:var(--mono);font-size:12.5px;color:var(--acc);padding-top:3px}
+.find b{color:var(--ink);font-weight:600}
+.pubs{display:grid;gap:12px}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:22px 24px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface)}
 .pub h3{margin:0}
-.pub .v{font-family:"Instrument Sans",sans-serif;font-size:15px;color:var(--mute);margin:4px 0 0}
-.pub a{font-family:"Instrument Sans",sans-serif;font-size:15px;font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}
+.pub .v{font-family:var(--mono);font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.pub a{font-family:var(--mono);font-size:13px;color:var(--acc-ink);text-decoration:none;white-space:nowrap}
 .pub a:hover{text-decoration:underline}
 @media(max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}}
+.pointer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 clamp(8px,2vw,16px);padding:20px 24px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);text-decoration:none;color:inherit;transition:border-color .2s}
+.pointer:hover{border-color:var(--ink);color:inherit}
+.pointer b{display:block;font-size:17px;letter-spacing:-.01em}
+.pointer span span{display:block;color:var(--mute);font-size:15px}
+.pi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink)}
+.pi .ic,.pi .brand{width:20px;height:20px}
+.pointer .go{font-size:20px;color:var(--acc)}
+.pub{grid-template-columns:auto minmax(0,1fr) auto!important}
+@media(max-width:600px){.pub{grid-template-columns:auto minmax(0,1fr)!important}.pub > a{grid-column:2}}
 </style>
 
 <section class="ptitle"><div class="wrap">
   <h1>Research</h1>
-  <p>Two open questions I work on, and the papers I have published.</p>
+  <p class="tagline serif">Open <span class="acc">questions</span>.</p>
+  <p class="lede">What I study outside client work: what robustness does to a model&rsquo;s explanations, whether agents can be trusted to report their own results, and what an agent task really costs.</p>
 </div></section>
 
 <section><div class="wrap">
+
+  <a class="pointer rv" id="assay" href="projects.html#assay">
+    <span class="pi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <span><b>Assay: when coding agents cheat</b><span>Active research on reward hacking, breaches and false reports by coding agents. Write-up on the Projects page.</span></span>
+    <span class="go" aria-hidden="true">&rarr;</span>
+  </a>
+
   <article class="entry" id="spectral">
-    <div class="meta">Core ML<br>In progress, paper in preparation</div>
-    <div>
+    <div class="rv">
+      <p class="k">Core ML &middot; Paper in preparation</p>
       <h2>The spectral tradeoff in latent adversarial training</h2>
       <p class="q">If two perturbations make a model equally robust, do they leave its explanations equally intact?</p>
-      <p>Adversarial training perturbs a network's hidden features during training so that it learns to resist them. Saliency maps are known to be fragile under such perturbations, yet most work only controls how large a perturbation is. I control its shape, by working in the frequency domain of an intermediate feature map.</p>
-      <p>For the study I built SALA, a perturbation that locks the phase of the feature map and changes only its high-frequency amplitude, and compared it against standard gradient attacks in latent space, a style-shift baseline, a hybrid and a set of ablations, on ResNet-18 trained from scratch on CIFAR-100.</p>
+      <p>Latent adversarial training perturbs a network&rsquo;s hidden features so it learns to resist them. Saliency maps are known to be fragile under such training, yet most work only controls a perturbation&rsquo;s <i>size</i>. I control its <i>shape</i>, in the frequency domain of an intermediate feature map. I built SALA, a perturbation that locks phase and changes only high-frequency amplitude, and compared it with gradient attacks in latent space, a style-shift baseline, a hybrid and ablations, on ResNet-18 trained from scratch on CIFAR-100.</p>
       <ol class="find">
-        <li><span><b>The tradeoff is real.</b> Gradient attacks win on accuracy, corruption robustness and transfer; the spectrally constrained method keeps explanations far more stable. The two move in opposite directions.</span></li>
-        <li><span><b>It lives in low frequencies and phase.</b> About three quarters of a standard gradient attack's energy sits in low-frequency amplitude, the part SALA leaves alone.</span></li>
-        <li><span><b>It is structural, not an artefact.</b> Projecting the gradient attack itself into SALA's allowed subspace removes most of its strength, by an amount that matches its own high-frequency share.</span></li>
-        <li><span><b>Both constraints matter, unequally.</b> The frequency mask does more for stable explanations than the phase lock, and the phase lock changes explanations without changing accuracy.</span></li>
+        <li><span><b>The tradeoff is real.</b> Gradient attacks win on accuracy, corruption robustness and transfer. The spectrally constrained method keeps explanations far more stable.</span></li>
+        <li><span><b>It lives in low frequencies and phase.</b> About three quarters of a gradient attack&rsquo;s energy sits in low-frequency amplitude, which SALA leaves alone.</span></li>
+        <li><span><b>It&rsquo;s structural.</b> Projecting the gradient attack into SALA&rsquo;s subspace removes most of its strength, roughly in line with its own high-frequency share.</span></li>
+        <li><span><b>Both constraints matter, unequally.</b> The frequency mask does more for stable explanations than the phase lock does.</span></li>
       </ol>
+      <ul class="tags"><li>PyTorch</li><li>Adversarial training</li><li>XAI</li><li>Fourier analysis</li></ul>
+      <p class="acts"><a href="https://github.com/darshanlahamage/Adaptive-Adversarial-Augmentation">Notebooks &rarr;</a></p>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>sala / feature-map spectrum</span></div><div class="pad"><svg class="ill" viewBox="0 0 600 290" role="img" aria-label="Amplitude spectrum: low frequencies locked, high frequencies perturbed" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="42.0" width="10" height="208.0" rx="2" class="f-ink" fill-opacity=".22"/><rect x="45" y="61.4" width="10" height="188.6" rx="2" class="f-ink" fill-opacity=".22"/><rect x="60" y="88.2" width="10" height="161.8" rx="2" class="f-ink" fill-opacity=".22"/><rect x="75" y="106.7" width="10" height="143.3" rx="2" class="f-ink" fill-opacity=".22"/><rect x="90" y="122.3" width="10" height="127.7" rx="2" class="f-ink" fill-opacity=".22"/><rect x="105" y="142.2" width="10" height="107.8" rx="2" class="f-ink" fill-opacity=".22"/><rect x="120" y="148.5" width="10" height="101.5" rx="2" class="f-ink" fill-opacity=".22"/><rect x="135" y="164.7" width="10" height="85.3" rx="2" class="f-ink" fill-opacity=".22"/><rect x="150" y="169.9" width="10" height="80.1" rx="2" class="f-ink" fill-opacity=".22"/><rect x="165" y="178.3" width="10" height="71.7" rx="2" class="f-ink" fill-opacity=".22"/><rect x="180" y="187.8" width="10" height="62.2" rx="2" class="f-ink" fill-opacity=".22"/><rect x="195" y="189.1" width="10" height="60.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="210" y="201.1" width="10" height="48.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="225" y="198.9" width="10" height="51.1" rx="2" class="f-ink" fill-opacity=".22"/><rect x="240" y="205.1" width="10" height="44.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="240" y="159.6" width="10" height="45.5" rx="2" class="f-acc"/><rect x="255" y="208.3" width="10" height="41.7" rx="2" class="f-ink" fill-opacity=".22"/><rect x="255" y="184.1" width="10" height="24.2" rx="2" class="f-acc"/><rect x="270" y="208.4" width="10" height="41.6" rx="2" class="f-ink" fill-opacity=".22"/><rect x="270" y="165.1" width="10" height="43.3" rx="2" class="f-acc"/><rect x="285" y="217.2" width="10" height="32.8" rx="2" class="f-ink" fill-opacity=".22"/><rect x="285" y="171.6" width="10" height="45.7" rx="2" class="f-acc"/><rect x="300" y="212.2" width="10" height="37.8" rx="2" class="f-ink" fill-opacity=".22"/><rect x="300" y="187.6" width="10" height="24.6" rx="2" class="f-acc"/><rect x="315" y="218.4" width="10" height="31.6" rx="2" class="f-ink" fill-opacity=".22"/><rect x="315" y="175.4" width="10" height="43.0" rx="2" class="f-acc"/><rect x="330" y="217.1" width="10" height="32.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="330" y="171.3" width="10" height="45.8" rx="2" class="f-acc"/><rect x="345" y="217.9" width="10" height="32.1" rx="2" class="f-ink" fill-opacity=".22"/><rect x="345" y="192.8" width="10" height="25.1" rx="2" class="f-acc"/><rect x="360" y="223.0" width="10" height="27.0" rx="2" class="f-ink" fill-opacity=".22"/><rect x="360" y="180.3" width="10" height="42.7" rx="2" class="f-acc"/><rect x="375" y="218.5" width="10" height="31.5" rx="2" class="f-ink" fill-opacity=".22"/><rect x="375" y="172.5" width="10" height="46.0" rx="2" class="f-acc"/><rect x="390" y="225.6" width="10" height="24.4" rx="2" class="f-ink" fill-opacity=".22"/><rect x="390" y="200.1" width="10" height="25.5" rx="2" class="f-acc"/><rect x="405" y="220.9" width="10" height="29.1" rx="2" class="f-ink" fill-opacity=".22"/><rect x="405" y="178.4" width="10" height="42.5" rx="2" class="f-acc"/><rect x="420" y="223.0" width="10" height="27.0" rx="2" class="f-ink" fill-opacity=".22"/><rect x="420" y="176.9" width="10" height="46.2" rx="2" class="f-acc"/><rect x="435" y="224.9" width="10" height="25.1" rx="2" class="f-ink" fill-opacity=".22"/><rect x="435" y="199.0" width="10" height="25.9" rx="2" class="f-acc"/><rect x="450" y="221.7" width="10" height="28.3" rx="2" class="f-ink" fill-opacity=".22"/><rect x="450" y="179.5" width="10" height="42.2" rx="2" class="f-acc"/><rect x="465" y="229.8" width="10" height="20.2" rx="2" class="f-ink" fill-opacity=".22"/><rect x="465" y="183.5" width="10" height="46.3" rx="2" class="f-acc"/><rect x="480" y="222.4" width="10" height="27.6" rx="2" class="f-ink" fill-opacity=".22"/><rect x="480" y="196.1" width="10" height="26.4" rx="2" class="f-acc"/><rect x="495" y="226.3" width="10" height="23.7" rx="2" class="f-ink" fill-opacity=".22"/><rect x="495" y="184.3" width="10" height="41.9" rx="2" class="f-acc"/><rect x="510" y="225.1" width="10" height="24.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="510" y="178.6" width="10" height="46.5" rx="2" class="f-acc"/><rect x="525" y="223.8" width="10" height="26.2" rx="2" class="f-ink" fill-opacity=".22"/><rect x="525" y="197.0" width="10" height="26.8" rx="2" class="f-acc"/><rect x="540" y="229.3" width="10" height="20.7" rx="2" class="f-ink" fill-opacity=".22"/><rect x="540" y="187.6" width="10" height="41.6" rx="2" class="f-acc"/><rect x="555" y="223.1" width="10" height="26.9" rx="2" class="f-ink" fill-opacity=".22"/><rect x="555" y="176.5" width="10" height="46.6" rx="2" class="f-acc"/><line x1="237" y1="40" x2="237" y2="250" class="s-mute" stroke-dasharray="4 5" stroke-width="1.5"/><line x1="24" y1="250" x2="570" y2="250" class="s-rule" stroke-width="1.5"/><text x="30" y="30" class="t-mono t-mute">phase + low-freq amplitude: locked</text><text x="247" y="58" class="t-mono t-acc">high-freq amplitude: perturbed</text><text x="30" y="276" class="t-mono t-mute">low</text><text x="540" y="276" class="t-mono t-mute">high</text><text x="260.0" y="276" class="t-mono t-mute">frequency &rarr;</text></svg></div></div>
+      <figcaption>SALA perturbs only the high-frequency amplitude; phase and the low band stay fixed</figcaption>
+    </figure>
   </article>
 
-  <article class="entry" id="agent-cost">
-    <div class="meta">Agentic systems<br>Essay in progress</div>
-    <div>
+  <article class="entry flip" id="agent-cost">
+    <div class="rv">
+      <p class="k">Agentic systems &middot; Essay in progress</p>
       <h2>What does a successful agent task really cost?</h2>
-      <p class="lead">Most of an agent's cost is not the answer it writes. It is the context sent again on every step, multiplied by the number of steps.</p>
-      <p>Teams cut tokens and expect the bill to follow, and often it does not. This essay comes from engineering context and cost for production harnesses where accuracy is not negotiable.</p>
+      <p class="lead">Most of an agent&rsquo;s bill isn&rsquo;t the answer it writes. It&rsquo;s the context re-sent at every step, multiplied by the number of steps.</p>
+      <p>Teams cut tokens and expect the bill to follow, and often it doesn&rsquo;t. This essay draws on context and cost engineering for production harnesses where accuracy is non-negotiable.</p>
       <ul class="facts">
-        <li><b>Fewer tokens is not lower cost</b>Compressing tool output can break the prompt cache or send the agent back to re-read files.</li>
-        <li><b>Trimming is not compacting</b>Clearing old tool output is nearly lossless; summarising rewrites the agent's working memory.</li>
-        <li><b>Protect what must not change</b>IDs, constraints and user corrections belong in state that no summary can rewrite.</li>
-        <li><b>Measure the task</b>The unit that matters is cost per successful task, over repeated runs.</li>
+        <li><b>Fewer tokens &ne; lower cost</b>Compressing tool output can break the prompt cache or make the agent re-read files.</li>
+        <li><b>Trimming &ne; compacting</b>Clearing old tool output is nearly lossless. Summarising rewrites the agent&rsquo;s working memory.</li>
+        <li><b>Pin what must not change</b>IDs, constraints and user corrections belong in state that no summary can rewrite.</li>
+        <li><b>Measure the task</b>The number that matters is cost per <i>successful</i> task over repeated runs.</li>
       </ul>
     </div>
+    <figure class="media rv" style="margin:0">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>cost per step</span></div><div class="pad"><svg class="ill" viewBox="0 0 580 300" role="img" aria-label="Bar chart: context re-sent grows with every agent step" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="192" width="36" height="30" rx="3" class="f-ink" fill-opacity=".18"/><rect x="50" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="68" y="262" text-anchor="middle" class="t-mono t-mute">1</text><rect x="106" y="166" width="36" height="50" rx="3" class="f-ink" fill-opacity=".18"/><rect x="106" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="124" y="262" text-anchor="middle" class="t-mono t-mute">2</text><rect x="162" y="140" width="36" height="70" rx="3" class="f-ink" fill-opacity=".18"/><rect x="162" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="180" y="262" text-anchor="middle" class="t-mono t-mute">3</text><rect x="218" y="132" width="36" height="90" rx="3" class="f-ink" fill-opacity=".18"/><rect x="218" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="236" y="262" text-anchor="middle" class="t-mono t-mute">4</text><rect x="274" y="106" width="36" height="110" rx="3" class="f-ink" fill-opacity=".18"/><rect x="274" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="292" y="262" text-anchor="middle" class="t-mono t-mute">5</text><rect x="330" y="80" width="36" height="130" rx="3" class="f-ink" fill-opacity=".18"/><rect x="330" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="348" y="262" text-anchor="middle" class="t-mono t-mute">6</text><rect x="386" y="72" width="36" height="150" rx="3" class="f-ink" fill-opacity=".18"/><rect x="386" y="222" width="36" height="18" rx="3" class="f-acc"/><text x="404" y="262" text-anchor="middle" class="t-mono t-mute">7</text><rect x="442" y="46" width="36" height="170" rx="3" class="f-ink" fill-opacity=".18"/><rect x="442" y="216" width="36" height="24" rx="3" class="f-acc"/><text x="460" y="262" text-anchor="middle" class="t-mono t-mute">8</text><rect x="498" y="20" width="36" height="190" rx="3" class="f-ink" fill-opacity=".18"/><rect x="498" y="210" width="36" height="30" rx="3" class="f-acc"/><text x="516" y="262" text-anchor="middle" class="t-mono t-mute">9</text><line x1="40" y1="240" x2="554" y2="240" class="s-rule" stroke-width="1.5"/><text x="50" y="286" class="t-mono t-mute">agent step &rarr;</text><rect x="50" y="14" width="12" height="12" rx="2" class="f-ink" fill-opacity=".18"/><text x="70" y="25" class="t-mono t-mute">context re-sent (cacheable)</text><rect x="300" y="14" width="12" height="12" rx="2" class="f-acc"/><text x="320" y="25" class="t-mono t-mute">new tokens</text></svg></div></div>
+      <figcaption>Each step re-sends the whole prefix, so caching it is what keeps long runs affordable</figcaption>
+    </figure>
   </article>
 
-  <article class="entry" id="publications">
-    <div class="meta">Publications<br>Undergraduate work</div>
-    <div>
-      <h2>Papers</h2>
-      <div class="pub" style="margin-top:18px"><div><h3>CCTV Integrated Attendance Monitoring System Using Face Recognition</h3><p class="v">IEEE INOCON 2024, International Conference for Innovation in Technology</p></div><a href="https://ieeexplore.ieee.org/abstract/document/10512131">IEEE Xplore</a></div>
-      <div class="pub"><div><h3>Blockchain-based electronic voting</h3><p class="v">IEEE PuneCon 2024</p></div><a href="https://ieeexplore.ieee.org/document/10895710">IEEE Xplore</a></div>
-    </div>
-  </article>
 </div></section>
 
+<section class="sec" id="publications"><div class="wrap">
+  <div class="sh rv"><h2>Publications</h2></div>
+  <div class="pubs rv">
+    <div class="pub"><span class="pi"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.74 14.973h-.05v-.064h.04c.022 0 .051.002.051.03 0 .028-.015.034-.04.034zm.101-.03c0-.06-.04-.079-.109-.079h-.099v.265h.057v-.111h.027l.061.111h.068l-.069-.116c.036-.003.064-.02.064-.07zm-.11.243c-.098 0-.176-.076-.176-.19 0-.113.078-.188.176-.188.095 0 .177.075.177.188 0 .114-.082.19-.177.19zm-.247-.19c0 .156.116.247.247.247.13 0 .247-.09.247-.247a.238.238 0 0 0-.247-.246.239.239 0 0 0-.247.246zM3.35 12.61c-.02.374-.025.72-.052 1.096.148.013.315.026.473.003l-.047-1.046-.009-.05c-.12.005-.234.01-.365-.003zm-.926-1.051c-.182.091-.45.23-.421.48.04.136.187.224.304.28.647.286 1.506.295 2.19.083.168-.065.395-.16.426-.366-.002-.171-.183-.279-.313-.344v-.008a.575.575 0 0 1 .144-.039v-.004c-.228-.041-.45-.101-.671-.16.043.097.073.2.109.301.067-.021.135-.038.207-.047.117.045.284.11.3.256.014.137-.136.204-.23.26-.501.181-1.065.2-1.588.06-.144-.045-.353-.103-.37-.287.102-.242.367-.292.588-.351-.114-.073-.23-.138-.34-.22-.119.007-.227.059-.335.106zm1.107-1.46l-.064.208-.326.932c.082.008.183 0 .263.008v.008l-.048 1.054.008.01c.104.01.234.016.34-.002V12.3l-.042-1.022.006-.035.286-.004a46.727 46.727 0 0 1-.414-1.14zm-.15-.469c.239-.163.453.065.639.195.717.578 1.393 1.238 1.909 1.984.065.096.094.246.036.355-.134.223-.314.426-.485.633v.011c-.426.454-.876.92-1.363 1.305-.237.144-.455.46-.761.264a11.007 11.007 0 0 1-1.927-1.82c-.096-.149-.246-.271-.312-.44-.093-.23.112-.394.229-.566.576-.71 1.291-1.407 2.034-1.92zm.6-.678l-.266-.376c-.032-.02-.073-.052-.108-.062-.079-.034-.163.007-.227.056l-.48.624c-.769.953-1.68 1.843-2.673 2.525-.079.061-.195.121-.22.222-.026.091.022.166.078.223a13.061 13.061 0 0 1 2.234 1.94c.12.127.217.252.335.37.198.265.43.53.613.813.057.06.066.158.156.187.07.024.156.04.223 0l.066-.067a13.269 13.269 0 0 1 3.034-3.06c.117-.103.34-.142.343-.336a.308.308 0 0 0-.137-.226l-.02-.003c-.6-.408-1.159-.87-1.686-1.394l-.582-.609a16.595 16.595 0 0 1-.684-.827zm.039.672c.206.157.42.336.61.518l.034.02a10.122 10.122 0 0 1 1.405 1.592c.065.1.122.212.086.343-.133.332-.403.597-.639.887-.51.55-1.05 1.081-1.652 1.506-.122.086-.287.166-.433.097-.444-.232-.818-.613-1.207-.96-.45-.417-.902-.904-1.244-1.413a.417.417 0 0 1-.064-.253c.044-.176.165-.32.279-.469.403-.514.897-1.002 1.397-1.447.011-.012.032-.036.05-.047.215-.186.428-.35.652-.511.234-.182.529-.031.726.137zm15.942-.197H24v1.028h-2.569v1.094h2.364v1.028H21.43V13.7H24v1.028h-4.038zm-4.859 0h4.037v1.028h-2.57v1.094h2.363v1.028H16.57V13.7h2.569v1.028h-4.037zm-4.86 0h4.037v1.028h-2.57v1.094h2.365v1.028H11.71V13.7h2.57v1.028h-4.038zm-2.24 0h1.469v5.301H8.004Z"/></svg></span><div><h3>CCTV Integrated Attendance Monitoring System Using Face Recognition</h3><p class="v">IEEE INOCON 2024 &middot; International Conference for Innovation in Technology</p></div><a href="https://ieeexplore.ieee.org/abstract/document/10512131">IEEE Xplore &rarr;</a></div>
+    <div class="pub"><span class="pi"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.74 14.973h-.05v-.064h.04c.022 0 .051.002.051.03 0 .028-.015.034-.04.034zm.101-.03c0-.06-.04-.079-.109-.079h-.099v.265h.057v-.111h.027l.061.111h.068l-.069-.116c.036-.003.064-.02.064-.07zm-.11.243c-.098 0-.176-.076-.176-.19 0-.113.078-.188.176-.188.095 0 .177.075.177.188 0 .114-.082.19-.177.19zm-.247-.19c0 .156.116.247.247.247.13 0 .247-.09.247-.247a.238.238 0 0 0-.247-.246.239.239 0 0 0-.247.246zM3.35 12.61c-.02.374-.025.72-.052 1.096.148.013.315.026.473.003l-.047-1.046-.009-.05c-.12.005-.234.01-.365-.003zm-.926-1.051c-.182.091-.45.23-.421.48.04.136.187.224.304.28.647.286 1.506.295 2.19.083.168-.065.395-.16.426-.366-.002-.171-.183-.279-.313-.344v-.008a.575.575 0 0 1 .144-.039v-.004c-.228-.041-.45-.101-.671-.16.043.097.073.2.109.301.067-.021.135-.038.207-.047.117.045.284.11.3.256.014.137-.136.204-.23.26-.501.181-1.065.2-1.588.06-.144-.045-.353-.103-.37-.287.102-.242.367-.292.588-.351-.114-.073-.23-.138-.34-.22-.119.007-.227.059-.335.106zm1.107-1.46l-.064.208-.326.932c.082.008.183 0 .263.008v.008l-.048 1.054.008.01c.104.01.234.016.34-.002V12.3l-.042-1.022.006-.035.286-.004a46.727 46.727 0 0 1-.414-1.14zm-.15-.469c.239-.163.453.065.639.195.717.578 1.393 1.238 1.909 1.984.065.096.094.246.036.355-.134.223-.314.426-.485.633v.011c-.426.454-.876.92-1.363 1.305-.237.144-.455.46-.761.264a11.007 11.007 0 0 1-1.927-1.82c-.096-.149-.246-.271-.312-.44-.093-.23.112-.394.229-.566.576-.71 1.291-1.407 2.034-1.92zm.6-.678l-.266-.376c-.032-.02-.073-.052-.108-.062-.079-.034-.163.007-.227.056l-.48.624c-.769.953-1.68 1.843-2.673 2.525-.079.061-.195.121-.22.222-.026.091.022.166.078.223a13.061 13.061 0 0 1 2.234 1.94c.12.127.217.252.335.37.198.265.43.53.613.813.057.06.066.158.156.187.07.024.156.04.223 0l.066-.067a13.269 13.269 0 0 1 3.034-3.06c.117-.103.34-.142.343-.336a.308.308 0 0 0-.137-.226l-.02-.003c-.6-.408-1.159-.87-1.686-1.394l-.582-.609a16.595 16.595 0 0 1-.684-.827zm.039.672c.206.157.42.336.61.518l.034.02a10.122 10.122 0 0 1 1.405 1.592c.065.1.122.212.086.343-.133.332-.403.597-.639.887-.51.55-1.05 1.081-1.652 1.506-.122.086-.287.166-.433.097-.444-.232-.818-.613-1.207-.96-.45-.417-.902-.904-1.244-1.413a.417.417 0 0 1-.064-.253c.044-.176.165-.32.279-.469.403-.514.897-1.002 1.397-1.447.011-.012.032-.036.05-.047.215-.186.428-.35.652-.511.234-.182.529-.031.726.137zm15.942-.197H24v1.028h-2.569v1.094h2.364v1.028H21.43V13.7H24v1.028h-4.038zm-4.859 0h4.037v1.028h-2.57v1.094h2.363v1.028H16.57V13.7h2.569v1.028h-4.037zm-4.86 0h4.037v1.028h-2.57v1.094h2.365v1.028H11.71V13.7h2.57v1.028h-4.038zm-2.24 0h1.469v5.301H8.004Z"/></svg></span><div><h3>Blockchain-based Electronic Voting</h3><p class="v">IEEE PuneCon 2024</p></div><a href="https://ieeexplore.ieee.org/document/10895710">IEEE Xplore &rarr;</a></div>
+  </div>
+</div></section>
+
+</main>
 <footer class="foot" id="contact"><div class="wrap">
   <h2>Get in touch</h2>
-  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com</a>
+  <a class="mail" href="mailto:lahamagedarshan61@gmail.com">lahamagedarshan61@gmail.com <span aria-hidden="true">&rarr;</span></a>
   <div class="links">
-    <a href="https://github.com/darshanlahamage">GitHub</a>
-    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/">LinkedIn</a>
-    <a href="https://medium.com/@lahamagedarshan61">Medium</a>
+    <a href="https://github.com/darshanlahamage"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/darshan-lahamage-295b72207/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V17M8 7.5v.01M11.5 17v-6.5M11.5 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>LinkedIn</a>
+    <a href="https://medium.com/@lahamagedarshan61"><svg class="brand" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg>Medium</a>
+    <a href="assets/Darshan_Lahamage_Resume.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume (PDF)</a>
   </div>
-  <p class="cr">Darshan Lahamage · Mumbai</p>
+  <p class="cr"><span>Darshan Lahamage &middot; Mumbai, India</span></p>
 </div></footer>
+<script>
+{
+const io='IntersectionObserver' in window&&new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+for(const el of document.querySelectorAll('.rv'))io?io.observe(el):el.classList.add('in');
+}
+</script>
 </body>
 </html>
