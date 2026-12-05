@@ -23,14 +23,33 @@
 .find li{counter-increment:f;display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--mute)}
 .find li::before{content:"0" counter(f);font-family:var(--mono);font-size:12.5px;color:var(--acc);padding-top:3px}
 .find b{color:var(--ink);font-weight:600}
+.phead{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:center}
+.live-frame{margin:0;box-shadow:0 30px 60px -44px rgba(0,0,0,.4)}
+.live-frame .bar .rec{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-style:normal;color:var(--ok)}
+.live-frame .bar .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);animation:recb 1.6s infinite}
+@keyframes recb{50%{opacity:.3}}
+.live-pad{padding:clamp(12px,2vw,22px) clamp(10px,1.6vw,18px) clamp(8px,1.4vw,14px)}
+.ill .sm{font-size:10.5px}
+.ill .wire{stroke-dasharray:4 5;animation:wire 1.2s linear infinite}
+@keyframes wire{to{stroke-dashoffset:-9}}
+@media(max-width:900px){.phead{grid-template-columns:minmax(0,1fr)}}
 .team{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:2px 10px;border-radius:999px;background:var(--sunk);border:1px solid var(--rule);color:var(--ink2)}
 </style>
 
-<section class="ptitle" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap">
-  <h1>Projects</h1>
-  <p class="tagline serif">Built to <span class="acc">understand</span>.</p>
-  <p class="lede">Side projects, mostly open source, grouped by the layer of the stack they deal with. Each one goes deeper on a problem I meet in production, from first principles to working code.</p>
+<section class="ptitle" style="padding-bottom:clamp(28px,4vw,48px)"><div class="wrap phead">
+  <div>
+    <h1>Projects</h1>
+    <p class="tagline serif">Built to <span class="acc">understand</span>.</p>
+    <p class="lede">Side projects, mostly open source, grouped by the layer of the stack they deal with. Each one goes deeper on a problem I meet in production, from first principles to working code.</p>
+  </div>
+  <figure class="frame live-frame">
+    <div class="bar"><i></i><i></i><i></i><span>harness / live run</span><em class="rec">running</em></div>
+    <div class="live-pad"><!--svg:agents-live--></div>
+  </figure>
 </div></section>
+<script>
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('svg.live').forEach(s=>{s.pauseAnimations();s.setCurrentTime(4.2)});
+</script>
 
 <div class="jumpbar"><div class="wrap">
   <a href="#agents"><!--i:layers-->Agent infrastructure <small>2</small></a>

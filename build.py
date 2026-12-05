@@ -304,7 +304,210 @@ def svg_tabai():
     return _svg(450, 320, "".join(b), "Tab AI side panel grouping open tabs into summarised clusters")
 
 
-SVGS = {"harness": svg_harness, "tabai": svg_tabai, "attention": svg_attention, "assay": svg_assay, "spectrum": svg_spectrum,
+def svg_agents_live():
+    """Animated production agent harness, one SMIL clock of T seconds; every timing is a fraction of it.
+    context assembly (cached prefix) -> model router -> planner/supervisor -> parallel workers ->
+    policy layer -> MCP tools (one call fails and retries) -> eval gate -> human approval -> answer,
+    with a durable session log and live telemetry."""
+    T = 10
+    INK, ACC, OK, RULE, MUTE = "#111312", "#E2512A", "#178A5C", "#E2E0D9", "#646965"
+    b = []
+
+    def anim(attr, values, times, discrete=True):
+        mode = ' calcMode="discrete"' if discrete else ""
+        return (f'<animate attributeName="{attr}" dur="{T}s" repeatCount="indefinite"{mode} '
+                f'values="{values}" keyTimes="{times}"/>')
+
+    def show(a, z=None):
+        """visible from a to z (fractions of the loop)"""
+        return anim("opacity", "0;1;0" if z else "0;1", f"0;{a};{z}" if z else f"0;{a}")
+
+    def packet(path, a, z, color=ACC, r=4):
+        vis = "1;0" if a == 0 else "0;1;0"
+        kt = f"0;{z}" if a == 0 else f"0;{a};{z}"
+        return (f'<circle r="{r}" fill="{color}" opacity="0">'
+                f'<animateMotion dur="{T}s" repeatCount="indefinite" path="{path}" calcMode="linear" '
+                f'keyPoints="0;0;1;1" keyTimes="0;{a};{z};1"/>'
+                f'{anim("opacity", vis, kt)}</circle>')
+
+    def wire(path):
+        return f'<path d="{path}" class="s-rule wire" fill="none" stroke-width="1.5"/>'
+
+    def text(x, y, s, cls="t-mono t-mute", anchor="start", extra=""):
+        return f'<text x="{x}" y="{y}" text-anchor="{anchor}" class="{cls}" {extra}>{s}</text>'
+
+    def box(cx, cy, w, h, label, sub=None, rx=9):
+        out = (f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" rx="{rx}" class="f-surface s-rule" stroke-width="1.5"/>')
+        if sub:
+            out += text(cx, cy - 2, label, "t-mono t-ink", "middle") + text(cx, cy + 12, sub, "t-mono t-mute sm", "middle")
+        else:
+            out += text(cx, cy + 4, label, "t-mono t-ink", "middle")
+        return out
+
+    def bot(cx, cy, label, a, z, w=46, h=36, side="below"):
+        x, y = cx - w / 2, cy - h / 2
+        ex = w * 0.2
+        eyes = "".join(
+            f'<ellipse cx="{cx+dx}" cy="{cy-1}" rx="3.6" ry="3.6" fill="{INK}">'
+            f'{anim("fill", f"{INK};{ACC};{INK}", f"0;{a};{z}")}'
+            f'<animate attributeName="ry" dur="{T}s" repeatCount="indefinite" values="3.6;3.6;.6;3.6;3.6" '
+            f'keyTimes="0;.9;.92;.94;1"/></ellipse>' for dx in (-ex, ex))
+        lab = (text(cx, y + h + 17, label, anchor="middle") if side == "below"
+               else text(x - 10, cy + 4, label, anchor="end"))
+        return (f'<line x1="{cx}" y1="{y}" x2="{cx}" y2="{y-9}" class="s-ink" stroke-width="1.5"/>'
+                f'<circle cx="{cx}" cy="{y-11}" r="3" class="f-acc">'
+                f'<animate attributeName="opacity" dur="1.6s" repeatCount="indefinite" values="1;.25;1"/></circle>'
+                f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="11" class="f-surface s-ink" stroke-width="1.5"/>'
+                f'<rect x="{x-4}" y="{cy-5}" width="4" height="10" rx="2" class="f-ink"/>'
+                f'<rect x="{x+w}" y="{cy-5}" width="4" height="10" rx="2" class="f-ink"/>'
+                f'{eyes}<path d="M{cx-6} {cy+8} q6 4 12 0" class="s-ink" fill="none" stroke-width="1.5" '
+                f'stroke-linecap="round"/>{lab}')
+
+    def check(x, y, a, z=".98", color=OK):
+        return (f'<path d="M{x} {y} l3.5 3.5 7 -8" fill="none" stroke="{color}" stroke-width="2" '
+                f'stroke-linecap="round" stroke-linejoin="round" opacity="0">{show(a, z)}</path>')
+
+    # ---------------------------------------------------------------- layout
+    CX = 74                                  # left column
+    SX, SY = 262, 236                        # supervisor
+    WX, WYS = 418, (122, 226, 330)           # workers
+    PX = 478                                 # policy layer
+    TX = 566                                 # tools
+    BY = 432                                 # bottom row (eval -> human -> answer)
+
+    p_task = f"M{CX} 102 V128"
+    p_ctx = f"M{CX} 254 V276"
+    p_route = f"M{CX+48} 294 C 190 294, 190 {SY}, {SX-30} {SY}"
+    p_down = [f"M{SX+30} {SY} C 345 {SY}, 345 {y}, {WX-27} {y}" for y in WYS]
+    p_tool = [f"M{WX+27} {y} H{TX-40}" for y in WYS]
+    p_back = [f"M{TX-40} {y} H{WX+27}" for y in WYS]
+    p_up = [f"M{WX-27} {y} C 345 {y}, 345 {SY}, {SX+30} {SY}" for y in WYS]
+    p_gate = f"M{SX} {SY+24} V{BY-20}"
+    p_human = f"M{SX+70} {BY} H{410}"
+    p_out = f"M{490} {BY} H{528}"
+    for p in [p_task, p_ctx, p_route, *p_down, *p_tool, p_gate, p_human, p_out]:
+        b.append(wire(p))
+
+    # telemetry strip
+    b.append(text(8, 26, "context") +
+             '<rect x="66" y="17" width="120" height="8" rx="4" class="f-rule"/>'
+             f'<rect x="66" y="17" width="26" height="8" rx="4" class="f-acc">'
+             f'{anim("width", "26;26;104;104;44;26", "0;.10;.56;.60;.66;1", discrete=False)}</rect>' +
+             text(196, 26, "compacting…", "t-mono t-acc", extra='opacity="0"').replace(
+                 "</text>", show(.58, .68) + "</text>") +
+             text(300, 26, "cache") + text(342, 26, "94%", "t-mono t-ink") +
+             text(392, 26, "cost/task") + text(462, 26, "$0.04", "t-mono t-ink") +
+             text(518, 26, "p95") + text(546, 26, "38s", "t-mono t-ink"))
+    b.append(f'<line x1="8" y1="42" x2="632" y2="42" stroke="{RULE}" stroke-width="1"/>')
+
+    # task + context assembly (cached prefix)
+    b.append(box(CX, 84, 96, 34, "task"))
+    b.append(f'<rect x="{CX-55}" y="128" width="110" height="126" rx="10" class="f-surface s-rule" stroke-width="1.5"/>'
+             + text(CX - 45, 146, "context", "t-mono t-ink") + text(CX + 45, 146, "cached", "t-mono t-acc sm", "end"))
+    for k, name in enumerate(["system", "tools", "memory", "history"]):
+        y = 156 + k * 23
+        cached = k < 3
+        b.append(f'<rect x="{CX-45}" y="{y}" width="90" height="18" rx="5" fill="{ACC if cached else INK}" '
+                 f'fill-opacity="{.12 if cached else .06}"/>'
+                 + text(CX - 37, y + 13, name, "t-mono t-ink sm")
+                 + f'<rect x="{CX-45}" y="{y}" width="90" height="18" rx="5" fill="none" stroke="{ACC}" '
+                   f'stroke-width="1.5" opacity="0">{show(.03 + k*.02, .05 + k*.02)}</rect>')
+
+    # router with model tiers
+    b.append(box(CX, 294, 96, 34, "router"))
+    b.append(text(CX, 334, "model tier", anchor="middle"))
+    for k, tier in enumerate(["fast", "std", "deep"]):
+        x = CX - 48 + k * 33
+        lit = k == 1
+        b.append(f'<rect x="{x}" y="342" width="30" height="18" rx="9" fill="{INK}" fill-opacity=".06"/>'
+                 + (f'<rect x="{x}" y="342" width="30" height="18" rx="9" fill="{ACC}" opacity="0">{show(.12, .62)}</rect>'
+                    if lit else "")
+                 + text(x + 15, 355, tier, "t-mono t-ink sm", "middle"))
+    b.append(text(CX, 378, "fallback: deep", "t-mono t-mute sm", "middle", 'opacity="0"').replace(
+        "</text>", show(.40, .55) + "</text>"))
+
+    # planner / supervisor with a plan that gets ticked off
+    b.append(text(SX - 50, 104, "plan", "t-mono t-mute"))
+    for k, step in enumerate(["retrieve docs", "analyse data", "run code"]):
+        y = 124 + k * 20
+        b.append(f'<rect x="{SX-50}" y="{y-10}" width="12" height="12" rx="3" fill="none" stroke="{MUTE}" stroke-width="1.2"/>'
+                 + text(SX - 32, y, step, "t-mono t-ink sm")
+                 + check(SX - 49, y - 5, [.50, .52, .58][k]))
+    b.append(bot(SX, SY, "planner", .10, .62, w=58, h=46, side="left"))
+
+    # workers
+    for k, (y, n) in enumerate(zip(WYS, ["retriever", "analyst", "coder"])):
+        b.append(bot(WX, y, n, .20 + k * .02, .58))
+
+    # policy layer between agents and tools
+    b.append(f'<rect x="{PX-6}" y="80" width="12" height="282" rx="6" fill="{INK}" fill-opacity=".07"/>'
+             f'<rect x="{PX-6}" y="80" width="12" height="282" rx="6" fill="{ACC}" opacity="0">'
+             f'{anim("opacity", "0;0;.35;.1;.35;0;0", "0;.27;.30;.36;.40;.52;1", discrete=False)}</rect>'
+             + text(PX, 58, "policy", "t-mono t-ink sm", "middle")
+             + text(PX, 71, "RBAC · PII", "t-mono t-mute sm", "middle"))
+
+    # tools; the sandbox call fails once and is retried
+    b.append(text(TX, 71, "MCP tools", anchor="middle"))
+    for y, (t, sub) in zip(WYS, [("search", "hybrid"), ("sql", "row-level"), ("sandbox", "isolated")]):
+        b.append(box(TX, y, 80, 40, t, sub))
+    sy = WYS[2]
+    b.append(f'<g opacity="0">{show(.37, .43)}'
+             f'<circle cx="{TX+40}" cy="{sy-20}" r="8" fill="{ACC}"/>'
+             f'<path d="M{TX+37} {sy-23} l6 6 M{TX+43} {sy-23} l-6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>'
+             + text(TX, sy + 36, "retry · backoff", "t-mono t-acc sm", "middle", 'opacity="0"').replace(
+                 "</text>", show(.38, .50) + "</text>"))
+
+    # eval gate -> human approval -> answer
+    b.append(f'<rect x="{SX-70}" y="{BY-20}" width="140" height="40" rx="9" class="f-surface" stroke="{RULE}" stroke-width="1.5">'
+             f'{anim("stroke", f"{RULE};{OK};{RULE}", "0;.70;.90")}</rect>'
+             + text(SX - 56, BY - 3, "eval gate", "t-mono t-ink")
+             + text(SX - 56, BY + 12, "faith .93 · tox 0", "t-mono t-mute sm")
+             + check(SX + 50, BY - 2, .70, .95))
+    b.append(f'<rect x="410" y="{BY-20}" width="80" height="40" rx="9" class="f-surface" stroke="{RULE}" stroke-width="1.5">'
+             f'{anim("stroke", f"{RULE};{OK};{RULE}", "0;.80;.95")}</rect>'
+             + text(450, BY - 3, "human", "t-mono t-ink", "middle")
+             + text(450, BY + 12, "approve", "t-mono t-mute sm", "middle"))
+    b.append(f'<rect x="528" y="{BY-18}" width="96" height="36" rx="18" class="f-ink"/>'
+             + text(576, BY + 4, "answer", "t-mono", "middle", 'style="fill:var(--bg)"')
+             + f'<rect x="528" y="{BY-18}" width="96" height="36" rx="18" fill="none" stroke="{ACC}" stroke-width="2" opacity="0">'
+             f'{anim("opacity", "0;0;1;0;0", "0;.88;.90;.97;1", discrete=False)}</rect>')
+
+    # durable session log: one checkpoint per event
+    b.append(f'<line x1="8" y1="476" x2="632" y2="476" stroke="{RULE}" stroke-width="1"/>' + text(8, 498, "session log"))
+    events = [.02, .08, .12, .16, .22, .26, .30, .34, .38, .44, .48, .52, .58, .62, .70, .76, .80, .86, .90]
+    for k, t in enumerate(events):
+        x = 104 + k * 17
+        b.append(f'<rect x="{x}" y="488" width="11" height="11" rx="3" fill="{INK}" fill-opacity=".08"/>'
+                 f'<rect x="{x}" y="488" width="11" height="11" rx="3" fill="{ACC if k in (8,) else INK}" opacity="0">'
+                 f'{show(t, ".985")}</rect>')
+    b.append(text(632, 498, "replayable", "t-mono t-mute sm", "end"))
+
+    # packets on the shared clock
+    b.append(packet(p_task, 0, .03))
+    b.append(packet(p_ctx, .10, .12))
+    b.append(packet(p_route, .12, .18))
+    for k in range(3):
+        b.append(packet(p_down[k], .18 + k * .02, .24 + k * .02))
+        b.append(packet(p_tool[k], .28 + k * .02, .34 + k * .02, r=3.5))
+    for k in range(2):
+        b.append(packet(p_back[k], .36 + k * .02, .42 + k * .02, color=INK, r=3.5))
+    b.append(packet(p_tool[2], .43, .48, r=3.5))            # retry
+    b.append(packet(p_back[2], .48, .53, color=INK, r=3.5))
+    for k in range(3):
+        b.append(packet(p_up[k], [.44, .46, .54][k], [.50, .52, .58][k], color=INK))
+    b.append(packet(p_gate, .62, .70))
+    b.append(packet(p_human, .72, .80))
+    b.append(packet(p_out, .82, .88))
+
+    return (f'<svg class="ill live" viewBox="0 0 640 510" role="img" xmlns="http://www.w3.org/2000/svg" '
+            f'aria-label="Animated production agent harness: context assembled with a cached prefix, a router picks a '
+            f'model tier, a planner delegates to retriever, analyst and coder agents, tool calls pass a policy layer '
+            f'and one is retried, results pass an eval gate and human approval, and every step is checkpointed">'
+            f'{"".join(b)}</svg>')
+
+
+
+SVGS = {"agents-live": svg_agents_live, "harness": svg_harness, "tabai": svg_tabai, "attention": svg_attention, "assay": svg_assay, "spectrum": svg_spectrum,
         "context-cost": svg_context_cost, "hybrid-rag": svg_hybrid_rag}
 
 
